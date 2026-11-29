@@ -15,7 +15,7 @@
 <script>
 /* CONFIGURATION facultative (Google Drive) : clé API et dossier, sinon les morceaux du dossier « morceaux » sont utilisés */
 window.BANDA_CONFIG = { apiKey: "", folderId: "" };
-window.BANDA_VERSION = "4.26";
+window.BANDA_VERSION = "4.27";
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.9.9/build/opensheetmusicdisplay.min.js"></script>
@@ -701,7 +701,10 @@ dialog.ear{max-width:560px}
 #earCv{width:100%;height:120px;border-radius:12px;display:block;box-shadow:inset 0 0 0 1px #0002}
 .earrow{display:flex;align-items:center;gap:10px;margin:12px 0 4px}
 .earrow input{flex:1}
-.earrow b{min-width:64px;text-align:right;font-size:16px}
+.earrow b{min-width:78px;text-align:right;font-size:16px}
+.earbtns{display:flex;justify-content:center;gap:8px;margin:4px 0}
+.earbtns button{min-width:64px;height:42px;border-radius:12px;background:#ffffff14;border:1px solid #ffffff33;font-weight:700;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#latDiag{display:block;margin-top:2px}
 
 /* plein écran : conseil iPhone, scanner de QR code */
 .card.iostip{border-color:var(--accent);margin:6px 0 8px}
@@ -1166,7 +1169,9 @@ body.nocur #pcur,body.nocur #playhead{visibility:hidden!important}
   <div class="dtitle">Régler à l'oreille</div>
   <p class="small" style="margin:0 0 8px">Le « tic » <b>aigu</b> doit tomber pile quand le <b style="color:#0bb3b8">1</b> passe sous la barre rose. Bougez le curseur jusqu'à ce que ce soit le cas (le son est envoyé en avance d'autant).</p>
   <canvas id="earCv"></canvas>
-  <div class="earrow"><button type="button" id="earM" class="ic sm2">−</button><input type="range" id="earMs" min="0" max="600" step="5" value="150"><button type="button" id="earP" class="ic sm2">+</button><b id="earVal">150 ms</b></div>
+  <div class="earrow"><input type="range" id="earMs" min="0" max="3000" step="5" value="150"><b id="earVal">150 ms</b></div>
+  <div class="earbtns"><button type="button" class="ic sm2" data-st="-100">−100</button><button type="button" class="ic sm2" data-st="-5">−5</button><button type="button" class="ic sm2" data-st="5">+5</button><button type="button" class="ic sm2" data-st="100">+100</button></div>
+  <p class="small muted" style="margin:4px 0 0">Appui long sur un bouton pour aller plus vite. AirPlay : souvent autour de 2000 ms.</p>
   <div class="small muted" id="earOut"></div>
   <div class="row dfoot" style="gap:8px"><button type="button" id="earCancel">Annuler</button><button type="button" class="primary" id="earOk">Valider</button></div>
 </dialog>
@@ -4240,7 +4245,7 @@ function outputPlay(){
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&OUT.el&&S.playing) outputPlay(); });
 
 /* ---------- retard de la sortie ---------- */
-function autoLead(){ if(!AC) return 0; return Math.min(0.6,(AC.outputLatency||0)+(AC.baseLatency||0)); }
+function autoLead(){ if(!AC) return 0; return Math.min(3,(AC.outputLatency||0)+(AC.baseLatency||0)); }
 function measuredLead(){ const v=store("banda.lead"); if(v===null||v==="") return null; const m=parseFloat(v); return isFinite(m)&&m>=0?m:null; }
 function leadSec(){ const m=measuredLead(); return m!==null?m/1000:autoLead(); }
 function peerLeadMax(){ let m=0; for(const c of SY.peers.values()) if(c.acc) m=Math.max(m,(c.lead||0)/1000,(c.leadMax||0)/1000); return Math.min(m,3); }   // tous les téléphones de l'arbre (les hôtes remontent le retard de leurs invités)
@@ -4253,9 +4258,11 @@ function setLead(ms){
 function leadMap(){ try{ return JSON.parse(store("banda.leadMap")||"{}")||{}; }catch(e){ return {}; } }
 function latInfo(){
   const el=$("latInfo"); if(!el) return; const m=measuredLead();
-  el.innerHTML=m!==null?"Retard du son : <b>"+Math.round(m)+" ms</b> (mesuré)"+(OUT.key?" · "+OUT.key:""):
-    "Retard du son : <b>automatique</b>"+(AC?" ("+Math.round(autoLead()*1000)+" ms annoncés par l'appareil)":"");
+  const ann=AC?Math.round(((AC.outputLatency||0)+(AC.baseLatency||0))*1000):null;
+  el.innerHTML=(m!==null?"Retard du son : <b>"+Math.round(m)+" ms</b> (réglé)":"Retard du son : <b>automatique</b>")+
+    '<small id="latDiag" class="muted">Sortie : '+(OUT.key?annEscL(OUT.key):"non identifiée")+" · annoncé par l'appareil : "+(ann===null?"—":ann+" ms")+" · utilisé : "+Math.round(leadSec()*1000)+" ms</small>";
 }
+function annEscL(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 async function outKey(){
   try{ const ds=await navigator.mediaDevices.enumerateDevices(); const o=ds.filter(d=>d.kind==="audiooutput");
     const def=o.find(d=>d.deviceId==="default")||o[0]; return def&&def.label?def.label.replace(/^(Par défaut|Default)\s*-\s*/i,""):""; }catch(e){ return ""; }
@@ -4351,6 +4358,7 @@ async function recorder(ac,src){
   src.connect(sp); sp.connect(g); g.connect(ac.destination);
   return {chunks,stop(){ try{ src.disconnect(sp); sp.disconnect(); g.disconnect(); }catch(e){} }};
 }
+const LAT_MAX=3.5;   // plus grand retard cherché (s)
 async function measureLatency(onStep){
   const micP=micStream(); micP.catch(()=>{});   // demandé tout de suite, dans le geste
   const ac=audio(); await resumeAC(); outputPlay();
@@ -4363,7 +4371,7 @@ async function measureLatency(onStep){
   const sr=ac.sampleRate, h=chirp(sr), buf=ac.createBuffer(1,h.length,sr); buf.getChannelData(0).set(h);
   const offs=[0,0.55,1.35,1.9,2.95,3.5], t0=ac.currentTime+0.5, g=ac.createGain(); g.gain.value=0.9; g.connect(master);
   offs.forEach(o=>{ const b=ac.createBufferSource(); b.buffer=buf; b.connect(g); b.start(t0+o); });
-  const total=offs[offs.length-1]+2.9;
+  const total=offs[offs.length-1]+LAT_MAX+0.6;   // on écoute assez longtemps pour un retard AirPlay (≈ 2 s et plus)
   await new Promise(r=>{ const st=performance.now(); const iv=setInterval(()=>{ const x=(performance.now()-st)/1000/(total+0.5); if(onStep) onStep(Math.min(1,x)); if(x>=1){ clearInterval(iv); r(); } },100); });
   rec.stop(); g.disconnect();
   let inLat=0.012; try{ const sl=track.getSettings().latency; if(typeof sl==="number"&&sl>0&&sl<0.2) inLat=sl; }catch(e){}
@@ -4386,7 +4394,7 @@ function analyseLatency(chunks,h,t0,offs,sr,inLat){
   for(let b=0;b<nb;b++){ let m=0; for(let i=b*ms;i<(b+1)*ms;i++) if(env[i]>m) m=env[i]; bins[b]=m; }
   const sorted=Array.from(bins).sort((a,b)=>a-b), noise=sorted[Math.floor(nb*0.5)]||1e-9;
   let best=-1,bl=0;
-  for(let lag=0;lag<=2500;lag++){ let sc=0;
+  for(let lag=0;lag<=LAT_MAX*1000;lag++){ let sc=0;
     for(const o of offs){ const b=Math.round((t0+o-r0)*1000)+lag; if(b>=0&&b<nb) sc+=Math.sqrt(bins[b]); }
     if(sc>best){ best=sc; bl=lag; } }
   const lags=[];
@@ -5103,9 +5111,15 @@ const AIDE = {
   let run=false, T0=0, nextB=0, raf=0, tmr=0, flash=0;
   const L=()=>(+rg.value)/1000;
   function show(){ lb.textContent=rg.value+" ms"; }
+  /* « tic » percussif et bien audible (type claves / wood-block) : directement sur la sortie, sans le compresseur de la musique,
+     pour qu'il reste net sur une barre de son ou une enceinte qui traite le son */
+  function earTic(w,one){ const d=master;
+    tone(d,w,one?2400:1250,one?2300:1200,one?0.16:0.11,one?0.55:0.4,"triangle");
+    tone(d,w,one?3600:1875,0,one?0.07:0.05,one?0.22:0.16,"sine");
+    noise(d,w,0.025,one?0.5:0.35,1500,9000); }
   function tick(){ if(!run) return; const now=AC.currentTime, hz=now+0.5;
     while(T0+nextB*BEAT<hz){ const t=T0+nextB*BEAT, one=nextB%4===0, w=t-L();
-      if(w>now+0.005){ const d=BUS||master; tone(d,w,one?2100:950,one?2000:930,one?0.09:0.06,one?0.7:0.4,"sine"); }
+      if(w>now+0.005) earTic(w,one); 
       nextB++; } }
   function draw(){ if(!run) return; raf=requestAnimationFrame(draw);
     const W=cv.clientWidth, H=cv.clientHeight, dpr=Math.min(2,devicePixelRatio||1); if(cv.width!==W*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
@@ -5126,12 +5140,18 @@ const AIDE = {
     run=true; T0=ac.currentTime+0.6; nextB=0; clearInterval(tmr); tmr=setInterval(tick,40); tick(); cancelAnimationFrame(raf); draw(); }
   function stopIt(){ run=false; clearInterval(tmr); cancelAnimationFrame(raf); if(AC&&typeof newSession==="function"&&!S.playing) newSession(); }
   window.openEarLatency=()=>{ if(S.playing&&typeof pause==="function") pause();
-    const cur=Math.round((measuredLead()!==null?measuredLead():autoLead()*1000)/5)*5; rg.value=Math.max(0,Math.min(600,cur)); show();
+    const cur=Math.round((measuredLead()!==null?measuredLead():autoLead()*1000)/5)*5; rg.value=Math.max(0,Math.min(3000,cur)); show();
     $("earOut").textContent=OUT.key?("Sortie : "+OUT.key):""; try{ $("settings").open&&$("settings").close(); }catch(e){}
     dlg.showModal(); start(); };
   rg.oninput=show;
-  $("earM").onclick=()=>{ rg.value=Math.max(0,+rg.value-5); show(); };
-  $("earP").onclick=()=>{ rg.value=Math.min(600,+rg.value+5); show(); };
+  /* boutons −100 / −5 / +5 / +100 : appui long = défilement */
+  dlg.querySelectorAll(".earbtns button").forEach(b=>{ const st=+b.dataset.st; let h=0, rep=0;
+    const step=()=>{ rg.value=Math.max(0,Math.min(3000,+rg.value+st)); show(); };
+    const end=()=>{ clearTimeout(h); clearInterval(rep); h=rep=0; };
+    b.addEventListener("pointerdown",e=>{ e.preventDefault(); step(); end(); h=setTimeout(()=>{ rep=setInterval(step,Math.abs(st)>=100?180:60); },420); });
+    ["pointerup","pointerleave","pointercancel"].forEach(t=>b.addEventListener(t,end));
+    b.addEventListener("click",e=>{ if(e.detail===0) step(); });   // clavier
+    b.addEventListener("contextmenu",e=>e.preventDefault()); });
   $("earOk").onclick=()=>{ setLead(+rg.value); toast("Retard du son réglé : "+rg.value+" ms"+(OUT.key?" ("+OUT.key+")":""),3000); dlg.close(); };
   $("earCancel").onclick=()=>dlg.close();
   dlg.addEventListener("close",stopIt);
