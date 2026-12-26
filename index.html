@@ -15,7 +15,7 @@
 <script>
 /* CONFIGURATION facultative (Google Drive) : clé API et dossier, sinon les morceaux du dossier « morceaux » sont utilisés */
 window.BANDA_CONFIG = { apiKey: "", folderId: "" };
-window.BANDA_VERSION = "4.27";
+window.BANDA_VERSION = "4.28";
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.9.9/build/opensheetmusicdisplay.min.js"></script>
@@ -34,9 +34,6 @@ body[data-theme=neon]{--bg:#050507;--bg2:#0a0a10;--panel:#0d0d14;--panel2:#15151
 body[data-theme=boule]{--bg:#0b0a26;--bg2:#120f38;--panel:#ffffff0f;--panel2:#ffffff17;--ink:#f5f0ff;--muted:#bcb3de;--line:#ffffff26;
   --accent:#ff4fd8;--accent-ink:#fff;--accent2:#ffd84d;--accent3:#4fb3ff;--soft:#ff4fd82e;--title:#fff;
   --ffT:Sacramento,cursive;--ffB:Montserrat,system-ui,sans-serif;--glow:0 0 22px #ff4fd866;--paper:#fff;--shadow:0 0 0 1.5px #ffffff55,0 10px 40px #8a5cff66}
-body[data-theme=scene]{--bg:#17181c;--bg2:#1d1e23;--panel:#212227;--panel2:#2a2c32;--ink:#ececef;--muted:#a3a5ad;--line:#36383f;
-  --accent:#ff3d8b;--accent-ink:#fff;--accent2:#f5c542;--accent3:#ff3d8b;--soft:#ff3d8b1f;--title:#fff;
-  --ffT:Montserrat,system-ui,sans-serif;--ffB:Inter,system-ui,sans-serif;--glow:none;--paper:#fff;--shadow:0 14px 44px #000b}
 body[data-theme=fete]{--bg:#fbf7f1;--bg2:#fff;--panel:#fffdf9;--panel2:#f6efe6;--ink:#24202a;--muted:#7a7280;--line:#eadfd2;
   --accent:#e0218a;--accent-ink:#fff;--accent2:#7cb800;--accent3:#2b6bff;--soft:#ffe1f0;--title:#fff;
   --ffT:"Baloo 2",system-ui,sans-serif;--ffB:Nunito,system-ui,sans-serif;--glow:none;--paper:#fff;--shadow:0 0 0 1px #eadfd2,0 10px 30px #7a3cff1a}
@@ -232,7 +229,6 @@ dialog input[type=text]{width:100%}
 .sw.neon{background:#050507;box-shadow:inset 0 0 0 2px #ff2d95,inset 0 0 14px #2b59ff}
 .sw.neon::after{content:"";position:absolute;left:12%;right:12%;top:45%;height:4px;border-radius:4px;background:#c6ff3d;box-shadow:0 0 8px #c6ff3d}
 .sw.boule{background:radial-gradient(circle at 60% 40%,#ff4fd8,#8a5cff 35%,#1f5cff 60%,#0b0a26)}
-.sw.scene{background:radial-gradient(ellipse at 30% 0%,#ffffff33,transparent 60%),#232429;box-shadow:inset 0 -6px 0 #ff3d8b}
 .sw.fete{background:linear-gradient(135deg,#e0218a,#7a3cff 55%,#2b6bff);box-shadow:inset 0 0 0 8px #fbf7f1}
 .sesscode{font:800 44px/1 var(--ffB);letter-spacing:.14em;text-align:center;color:var(--accent);margin:6px 0}
 .sessqr{display:flex;justify-content:center}.sessqr svg,.sessqr img{background:#fff;padding:8px;border-radius:12px;width:180px;height:180px}
@@ -361,13 +357,6 @@ body[data-theme=boule] .hero h2{font-size:64px;color:#ffd84d;text-shadow:0 0 14p
 body[data-theme=boule] .play,body[data-theme=boule] .seg button.on{background:conic-gradient(from 30deg,#4fb3ff,#8a5cff,#ff4fd8,#ffd84d,#4fb3ff);color:#fff}
 body[data-theme=boule] dialog{background:#1a1440f2}
 body[data-theme=boule] .bar .head{background:#fff;box-shadow:0 0 12px #fff}
-/* 3 scène */
-body[data-theme=scene] header.top{background:radial-gradient(ellipse at 4% 50%,#ff3d8b2e,transparent 30%),#1b1c20}
-body[data-theme=scene] header h1{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:16px}
-body[data-theme=scene] .hero h2{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:34px}
-body[data-theme=scene] .song{border-left:4px solid var(--accent)}
-body[data-theme=scene] .song .num{border-radius:50%;background:#2e3037!important;color:var(--accent)!important;box-shadow:inset 0 0 0 2px var(--accent)}
-body[data-theme=scene] .halo::before{background:radial-gradient(circle,#ffffff55,transparent 60%);animation:none}
 /* 4 jour de fête */
 body[data-theme=fete] header.top{background:linear-gradient(90deg,#e0218a,#7a3cff 55%,#2b6bff);color:#fff;border-bottom:none}
 body[data-theme=fete] header .kick{color:#ffffffcc}
@@ -505,35 +494,6 @@ body.light #library::before,body.light > .deco{display:none}
 .themes{grid-template-columns:repeat(3,1fr)}
 @media (max-width:820px){ .themes{grid-template-columns:repeat(2,1fr)} }
 
-/* ---------- thème FIESTA : fanions de papel picado, couleurs de fête de village ---------- */
-body[data-theme=fiesta]{--bg:#fff6e9;--bg2:#fff;--panel:#ffffff;--panel2:#fff0dc;--ink:#2a1630;--muted:#7d6476;--line:#f3dcc4;
-  --accent:#ff3d7f;--accent-ink:#fff;--accent2:#ffb800;--accent3:#00b3a6;--soft:#ff3d7f26;--title:#2a1630;
-  --ffT:"Lilita One","Baloo 2",system-ui,sans-serif;--ffB:Nunito,system-ui,sans-serif;--glow:0 10px 30px #ff3d7f40;--paper:#fff;--shadow:0 0 0 3px #ffb800,0 12px 34px #ff3d7f33}
-body[data-theme=fiesta]{background:radial-gradient(circle at 10% 20%,#ffb80022 0 2px,transparent 3px) 0 0/34px 34px,radial-gradient(circle at 60% 70%,#00b3a622 0 2px,transparent 3px) 0 0/41px 41px,linear-gradient(180deg,#fff6e9,#ffeede) fixed}
-body[data-theme=fiesta] header.top{background:linear-gradient(90deg,#ff3d7f,#ff7a1a 35%,#ffb800 60%,#00b3a6);color:#fff;border-bottom:none}
-body[data-theme=fiesta] header .kick{color:#fff}
-body[data-theme=fiesta] header h1{color:#fff;font-family:var(--ffT);font-weight:400;letter-spacing:.5px;text-shadow:0 2px 0 #0002}
-body[data-theme=fiesta] header button.ic,body[data-theme=fiesta] header .pill{color:#fff;background:#ffffff30;border-color:#ffffff55}
-body[data-theme=fiesta] .hero{background:linear-gradient(135deg,#ff3d7f,#7b4dff);border-radius:30px;padding:26px;color:#fff;box-shadow:0 18px 40px #ff3d7f40}
-body[data-theme=fiesta] .hero h2{color:#fff;font-size:54px;text-shadow:0 3px 0 #0003}
-body[data-theme=fiesta] .hero .muted,body[data-theme=fiesta] .eyebrow{color:#fff}
-body[data-theme=fiesta] .halo img{border:5px solid #fff;background:#fff}
-body[data-theme=fiesta] .song{border:2px solid var(--line);border-radius:20px;box-shadow:0 3px 0 var(--line)}
-body[data-theme=fiesta] .song:nth-child(4n+1){border-top-color:#ff3d7f} body[data-theme=fiesta] .song:nth-child(4n+2){border-top-color:#ffb800}
-body[data-theme=fiesta] .song:nth-child(4n+3){border-top-color:#00b3a6} body[data-theme=fiesta] .song:nth-child(4n){border-top-color:#7b4dff}
-body[data-theme=fiesta] .song:hover{box-shadow:0 8px 0 var(--accent2),0 14px 30px #ff3d7f30;transform:translateY(-4px) rotate(-.4deg)}
-body[data-theme=fiesta] .play{background:linear-gradient(135deg,#ff3d7f,#ff7a1a);box-shadow:0 8px 20px #ff3d7f66}
-body[data-theme=fiesta] .side{background:#fff9f1}
-body[data-theme=fiesta] .card{background:#fff;border-width:2px}
-body[data-theme=fiesta] .seg button.on{background:#ff3d7f;color:#fff}
-.deco.papel{position:fixed;left:0;right:0;top:0;height:22px;z-index:50;pointer-events:none;display:flex}
-.deco.papel i{position:absolute;top:0;height:22px;background:var(--c);clip-path:polygon(0 0,100% 0,100% 62%,75% 100%,50% 62%,25% 100%,0 62%);
-  -webkit-mask:radial-gradient(circle 2.2px at 30% 35%,#0000 98%,#000) ,radial-gradient(circle 2.2px at 70% 35%,#0000 98%,#000);-webkit-mask-composite:source-in;mask-composite:intersect;
-  transform-origin:top center;animation:flutter 2.4s ease-in-out var(--d) infinite alternate}
-@keyframes flutter{from{transform:rotateX(0) skewX(0)}to{transform:rotateX(18deg) skewX(3deg)}}
-body.inplayer .deco.papel{opacity:.85}
-.sw.fiesta{background:linear-gradient(90deg,#ff3d7f,#ffb800,#00b3a6);box-shadow:inset 0 -18px 0 #fff6e9}
-.sw.fiesta::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,#fff 0 10px,transparent 10px 20px);clip-path:polygon(0 0,100% 0,100% 50%,0 100%)}
 
 /* ---------- thème GUINGUETTE : soirée d'été, guirlande d'ampoules ---------- */
 body[data-theme=guinguette]{--bg:#0c1626;--bg2:#101d31;--panel:#13233a;--panel2:#1a2e4a;--ink:#fdf3e1;--muted:#a9b4c7;--line:#2a3d5c;
@@ -559,24 +519,20 @@ body.playing .deco.lights i{animation:none;opacity:.9}
 .sw.guinguette::after{content:"";position:absolute;left:6%;right:6%;top:10px;height:10px;background:radial-gradient(circle,#ffcf6b 0 3px,transparent 4px) 0 0/14px 10px;filter:drop-shadow(0 0 4px #ffb547)}
 
 /* place réservée pour les fanions / la guirlande au-dessus de l'en-tête */
-body[data-theme=fiesta] header.top,body[data-theme=guinguette] header.top{height:calc(var(--topH) + var(--decoH) + env(safe-area-inset-top));padding-top:calc(8px + var(--decoH) + env(safe-area-inset-top))}
-body[data-theme=fiesta]{--decoH:16px} body[data-theme=guinguette]{--decoH:22px}
+body[data-theme=guinguette] header.top{height:calc(var(--topH) + var(--decoH) + env(safe-area-inset-top));padding-top:calc(8px + var(--decoH) + env(safe-area-inset-top))}
+body[data-theme=guinguette]{--decoH:22px}
 body > .deco{top:env(safe-area-inset-top)!important}
 @media (max-width:820px), (max-height:500px) and (pointer:coarse){
-  body[data-theme=fiesta]{--decoH:10px} body[data-theme=guinguette]{--decoH:14px}
-  body[data-theme=fiesta] header.top,body[data-theme=guinguette] header.top{height:calc(46px + var(--decoH) + env(safe-area-inset-top));padding-top:calc(4px + var(--decoH) + env(safe-area-inset-top))}
-  .deco.papel,.deco.papel i{height:12px} .deco.lights{transform:scale(.62);transform-origin:top left;width:161%}
+  body[data-theme=guinguette]{--decoH:14px}
+  body[data-theme=guinguette] header.top{height:calc(46px + var(--decoH) + env(safe-area-inset-top));padding-top:calc(4px + var(--decoH) + env(safe-area-inset-top))}
+  .deco.lights{transform:scale(.62);transform-origin:top left;width:161%}
 }
 /* petites animations d'accueil par thème (l'accueil n'est jamais affiché pendant la lecture) */
 body[data-theme=neon] .halo img{animation:neonOn 1.8s linear 1 both}
 @keyframes neonOn{0%{opacity:.08;filter:saturate(.2)}8%{opacity:1;filter:none}12%{opacity:.25}20%{opacity:1}34%{opacity:.55}38%,100%{opacity:1}}
 body[data-theme=neon] .hero h2{animation:neonText 2.2s linear 1 both}
 @keyframes neonText{0%,6%{opacity:.15;text-shadow:none}7%{opacity:1}11%{opacity:.3}16%,100%{opacity:1}}
-body[data-theme=scene] .hero{position:relative}
-body[data-theme=scene] .hero::after{content:"";position:absolute;inset:-30px -10px;pointer-events:none;background:radial-gradient(ellipse 22% 60% at 20% 40%,#ffffff1c,transparent 70%);animation:spot 9s ease-in-out infinite alternate;z-index:0}
-@keyframes spot{to{background-position:0 0;transform:translateX(55%)}}
 body[data-theme=boule] .halo img{animation:spin 40s linear infinite}
-body[data-theme=fiesta] .halo img{animation:wobble 3.5s ease-in-out infinite}
 @keyframes wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.03)}}
 body[data-theme=guinguette] .halo img{animation:glowPulse 3s ease-in-out infinite alternate}
 @keyframes glowPulse{from{box-shadow:0 0 18px #ffb54755}to{box-shadow:0 0 44px #ffb547aa}}
@@ -877,6 +833,144 @@ body.nocur #pcur,body.nocur #playhead{visibility:hidden!important}
 #annPrint.render .pwin{position:relative;overflow:hidden;width:190mm}
 #annPrint.render .pwin>div{position:absolute;left:0;top:0}
 #annPrint.render svg{filter:none!important}
+#wakeAudio{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;display:block;width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center;background:#ff2d95;color:#fff;border:0;border-radius:24px;padding:12px 18px;font:600 15px/1.3 Poppins,system-ui,sans-serif;box-shadow:0 6px 22px #0007;animation:wakePulse 1.6s ease-in-out infinite}
+#wakeAudio[hidden]{display:none}
+@keyframes wakePulse{50%{transform:translateX(-50%) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#wakeAudio{animation:none}}
+
+/* ---------- thème NOËL « pull moche » : tricot rouge, sapins et flocons en pixels, coutures pointillées ---------- */
+body[data-theme=noel]{--bg:#fff4e4;--bg2:#fff;--panel:#fffaf2;--panel2:#f8ead6;--ink:#2b1a12;--muted:#8a6f5c;--line:#ecd8bf;
+  --accent:#c8102e;--accent-ink:#fff;--accent2:#1f7a3a;--accent3:#f2a516;--soft:#c8102e1f;--title:#fff;
+  --ffT:"Lilita One","Baloo 2",system-ui,sans-serif;--ffB:Nunito,system-ui,sans-serif;--glow:none;--paper:#fff;--shadow:0 0 0 3px #c8102e,0 10px 30px #c8102e33;--decoH:18px}
+body[data-theme=noel]{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2222%22%3E%3Cpath d=%22M0 11h22M11 0v22%22 stroke=%22%2300000010%22 stroke-width=%221%22/%3E%3C/svg%3E"),#fff4e4}
+body[data-theme=noel] header.top{background:#c8102e;color:#fff;border-bottom:none;height:calc(var(--topH) + var(--decoH) + env(safe-area-inset-top));padding-bottom:calc(8px + var(--decoH))}
+body[data-theme=noel] header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--decoH);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2240%22%3E%3Crect width=%2264%22 height=%2240%22 fill=%22%23c8102e%22/%3E%3Crect width=%2264%22 height=%226%22 fill=%22%231f7a3a%22/%3E%3Crect y=%2234%22 width=%2264%22 height=%226%22 fill=%22%231f7a3a%22/%3E%3Cpath d=%22M0 0 L4 4 L8 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M8 0 L12 4 L16 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 0 L20 4 L24 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M24 0 L28 4 L32 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 0 L36 4 L40 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 0 L44 4 L48 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 0 L52 4 L56 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M56 0 L60 4 L64 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 40 L4 36 L8 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M8 40 L12 36 L16 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 40 L20 36 L24 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M24 40 L28 36 L32 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 40 L36 36 L40 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 40 L44 36 L48 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 40 L52 36 L56 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M56 40 L60 36 L64 40 Z%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%226%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2224%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2228%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2247%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2238%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2256%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2228%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3C/svg%3E") 0 0/auto 100% repeat-x;pointer-events:none}
+body[data-theme=noel] header h1{color:#fff;letter-spacing:.5px;text-shadow:0 2px 0 #0003}
+body[data-theme=noel] header .kick{color:#ffffffcc}
+body[data-theme=noel] header button.ic,body[data-theme=noel] header .pill{color:#fff;background:#ffffff26;border-color:#ffffff44}
+body[data-theme=noel] header button.ic.on,body[data-theme=noel] header button.ic:hover{background:#ffffff40;border-color:#fff}
+body[data-theme=noel] .hero{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2240%22%3E%3Crect width=%2264%22 height=%2240%22 fill=%22%23c8102e%22/%3E%3Crect width=%2264%22 height=%226%22 fill=%22%231f7a3a%22/%3E%3Crect y=%2234%22 width=%2264%22 height=%226%22 fill=%22%231f7a3a%22/%3E%3Cpath d=%22M0 0 L4 4 L8 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M8 0 L12 4 L16 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 0 L20 4 L24 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M24 0 L28 4 L32 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 0 L36 4 L40 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 0 L44 4 L48 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 0 L52 4 L56 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M56 0 L60 4 L64 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 40 L4 36 L8 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M8 40 L12 36 L16 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 40 L20 36 L24 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M24 40 L28 36 L32 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 40 L36 36 L40 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 40 L44 36 L48 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 40 L52 36 L56 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M56 40 L60 36 L64 40 Z%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%226%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2224%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2228%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2247%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2238%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2256%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2228%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3C/svg%3E") 0 0/96px 60px;border-radius:26px;padding:22px;color:#fff;box-shadow:0 0 0 4px #fff,0 0 0 7px #1f7a3a,0 16px 34px #c8102e44}
+body[data-theme=noel] .hero h2{color:#fff;background:#c8102e;display:inline-block;padding:2px 14px 6px;border-radius:12px;border:3px dashed #fff;text-shadow:0 3px 0 #0003}
+body[data-theme=noel] .hero .muted,body[data-theme=noel] .eyebrow{color:#fff}
+body[data-theme=noel] .hero p{background:#c8102ee0;border-radius:10px;padding:4px 10px;display:inline-block}
+body[data-theme=noel] .halo img{border:5px solid #fff;background:#fff}
+body[data-theme=noel] .halo::before{background:conic-gradient(from 0deg,#fff,#2fa84f,#fff,#c8102e,#fff);opacity:.6}
+body[data-theme=noel] .halo::after{content:"";position:absolute;z-index:2;width:62%;aspect-ratio:140/110;right:-14%;top:-24%;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 110%22%3E%3Cpath d=%22M14 86 C30 30 70 6 112 22 C128 28 132 52 124 70 L112 66 C114 52 108 42 96 42 C74 44 62 64 58 88 Z%22 fill=%22%23e0233c%22/%3E%3Cpath d=%22M40 50 C60 30 90 24 110 30%22 stroke=%22%23ff6b7d%22 stroke-width=%225%22 fill=%22none%22 stroke-linecap=%22round%22 opacity=%22.7%22/%3E%3Crect x=%224%22 y=%2276%22 width=%2280%22 height=%2226%22 rx=%2213%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22120%22 cy=%2274%22 r=%2214%22 fill=%22%23fff%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(18deg);transform-origin:20% 90%;filter:drop-shadow(0 4px 6px #0005);animation:hatWiggle 4s ease-in-out infinite}
+@keyframes hatWiggle{0%,100%{transform:rotate(18deg)}50%{transform:rotate(10deg)}}
+body[data-theme=noel] .song{background:#fff;border:2px dashed #e7b9a8;border-radius:18px;box-shadow:0 4px 0 #ecd8bf}
+body[data-theme=noel] .song:hover{border-color:#c8102e;box-shadow:0 7px 0 #1f7a3a33,0 12px 24px #c8102e22;transform:translateY(-3px) rotate(-.4deg)}
+body[data-theme=noel] .song:nth-child(odd) .num{box-shadow:inset 0 0 0 3px #c8102e!important}
+body[data-theme=noel] .song:nth-child(even) .num{box-shadow:inset 0 0 0 3px #1f7a3a!important}
+body[data-theme=noel] .song b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:17px;letter-spacing:.3px}
+body[data-theme=noel] .search{background:#fff;border:2px solid #ecd8bf}
+body[data-theme=noel] .card{background:#fff;border-width:2px}
+body[data-theme=noel] .side{background:#fff9f1}
+body[data-theme=noel] .play{background:#c8102e;box-shadow:0 0 0 4px #fff4e4,0 0 0 7px #1f7a3a,0 8px 18px #c8102e66}
+body[data-theme=noel] .seg button.on{background:#1f7a3a;color:#fff;border-color:#1f7a3a}
+body[data-theme=noel] .bar .head{background:#c8102e;box-shadow:none;width:4px}
+body[data-theme=noel] dialog{border:3px solid #c8102e}
+@media (max-height:500px) and (pointer:coarse){
+  body[data-theme=noel]{--decoH:12px}
+  body[data-theme=noel] header.top{height:calc(46px + var(--decoH) + env(safe-area-inset-top));padding-bottom:calc(4px + var(--decoH))}
+}
+@media (max-width:820px){ body[data-theme=noel]{--decoH:14px} body[data-theme=noel] .hero h2{font-size:34px} }
+.sw.noel{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2240%22%3E%3Crect width=%2264%22 height=%2240%22 fill=%22%23c8102e%22/%3E%3Crect width=%2264%22 height=%226%22 fill=%22%231f7a3a%22/%3E%3Crect y=%2234%22 width=%2264%22 height=%226%22 fill=%22%231f7a3a%22/%3E%3Cpath d=%22M0 0 L4 4 L8 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M8 0 L12 4 L16 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 0 L20 4 L24 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M24 0 L28 4 L32 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 0 L36 4 L40 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 0 L44 4 L48 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 0 L52 4 L56 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M56 0 L60 4 L64 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 40 L4 36 L8 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M8 40 L12 36 L16 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 40 L20 36 L24 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M24 40 L28 36 L32 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 40 L36 36 L40 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 40 L44 36 L48 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 40 L52 36 L56 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M56 40 L60 36 L64 40 Z%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%226%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2224%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2228%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2247%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2238%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2256%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2228%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3C/svg%3E") 0 0/48px 30px;box-shadow:inset 0 0 0 3px #fff}
+/* neige sur l'accueil (jamais pendant la lecture ni sur la partition) */
+.deco.snow{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.deco.snow i{position:absolute;top:-14px;color:#8fb8ef;font-style:normal;opacity:.8;animation:snowfall var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes snowfall{to{transform:translate(var(--x),105vh) rotate(360deg)}}
+body.inplayer .deco.snow,body.playing .deco.snow{display:none}
+
+/* ---------- NOËL : effets rigolos (noel.js) ---------- */
+#noelIntro{position:fixed;inset:0;z-index:8990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;touch-action:none;cursor:pointer;
+  background:radial-gradient(circle at 50% 42%,#e0233cf2,#7e0a1cf7 72%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2240%22%3E%3Crect width=%2264%22 height=%2240%22 fill=%22%23c8102e%22/%3E%3Crect width=%2264%22 height=%226%22 fill=%22%231f7a3a%22/%3E%3Crect y=%2234%22 width=%2264%22 height=%226%22 fill=%22%231f7a3a%22/%3E%3Cpath d=%22M0 0 L4 4 L8 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M8 0 L12 4 L16 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 0 L20 4 L24 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M24 0 L28 4 L32 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 0 L36 4 L40 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 0 L44 4 L48 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 0 L52 4 L56 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M56 0 L60 4 L64 0 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 40 L4 36 L8 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M8 40 L12 36 L16 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16 40 L20 36 L24 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M24 40 L28 36 L32 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M32 40 L36 36 L40 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M40 40 L44 36 L48 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M48 40 L52 36 L56 40 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M56 40 L60 36 L64 40 Z%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%226%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2224%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2212%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%229%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2221%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2215%22 y=%2228%22 width=%223%22 height=%223%22 fill=%22%23fff%22/%3E%3Crect x=%2247%22 y=%2210%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2213%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2216%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2219%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2222%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2238%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2241%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2244%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2250%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2253%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2256%22 y=%2225%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3Crect x=%2247%22 y=%2228%22 width=%223%22 height=%223%22 fill=%22%232fa84f%22/%3E%3C/svg%3E") 0 0/96px 60px;animation:niIn .45s ease both}
+#noelIntro .ni-box{width:min(60vw,280px);filter:drop-shadow(0 18px 24px #0007);animation:niWiggle 1.6s ease-in-out infinite}
+#noelIntro .ni-title{font:400 clamp(36px,10vw,68px)/1.02 "Lilita One",sans-serif;color:#fff;text-align:center;text-shadow:0 5px 0 #0004;transition:opacity .3s}
+#noelIntro .ni-hint{color:#fff;background:#0004;border-radius:20px;padding:7px 16px;font:700 15px var(--ffB);animation:niBlink 1.4s ease-in-out infinite;transition:opacity .2s}
+.ngift{display:block;width:100%;height:auto;overflow:visible}
+.ngift g{transform-box:view-box;transform-origin:60px 62px}
+#noelIntro.open .ni-box{animation:none}
+#noelIntro.open .nbow,.song.unwrap .nbow{animation:bowPop .6s ease-in forwards}
+#noelIntro.open .nlid,.song.unwrap .nlid{animation:lidFly .8s cubic-bezier(.3,0,.7,1) .12s forwards}
+#noelIntro.open .nbody{animation:bodyDrop .6s ease-in .4s forwards}
+.song.unwrap .nbody{animation:bodyFade .5s ease .45s forwards}
+#noelIntro.open .ni-hint{opacity:0}
+#noelIntro.out{animation:niOut .55s ease forwards}
+@keyframes bowPop{30%{transform:translateY(-10px) scale(1.35)}100%{transform:translate(-20px,-140px) rotate(-50deg) scale(.6);opacity:0}}
+@keyframes lidFly{100%{transform:translate(80px,-170px) rotate(60deg);opacity:0}}
+@keyframes bodyDrop{100%{transform:translateY(40px) scale(.85);opacity:0}}
+@keyframes bodyFade{100%{opacity:.3}}
+@keyframes niWiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-8px)}}
+@keyframes niBlink{50%{opacity:.5}}
+@keyframes niIn{from{opacity:0}}
+@keyframes niOut{to{opacity:0;transform:scale(1.08)}}
+/* morceaux cadeaux */
+.giftwrap,.gifttag{display:none}
+body[data-theme=noel] .song.gift{border:2px solid #c8102e;background:linear-gradient(120deg,#fff,#fff0f0)}
+body[data-theme=noel] .song.gift .num{overflow:visible!important;box-shadow:none!important;background:transparent!important}
+body[data-theme=noel] .song.gift .num .cover{border-radius:10px}
+body[data-theme=noel] .song.gift .giftwrap{display:block;position:absolute;left:-8px;top:-17px;width:60px;z-index:2;pointer-events:none}
+body[data-theme=noel] .song.gift .num .nb{position:relative;z-index:3;text-shadow:0 1px 3px #000c,0 0 6px #0008}
+body[data-theme=noel] .song.gift .gifttag{display:block;font:800 12px var(--ffB);color:#c8102e;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-theme=noel] .song.gift:not(.opened):not(.unwrap) .giftwrap{animation:giftJiggle 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes giftJiggle{0%,78%,100%{transform:none}83%{transform:rotate(-8deg) translateY(-2px)}88%{transform:rotate(7deg)}93%{transform:rotate(-4deg)}}
+body[data-theme=noel] .song.gift.opened .nlid,body[data-theme=noel] .song.gift.opened .nbow{transform-origin:12px 62px;transform:rotate(-34deg)}
+body[data-theme=noel] .song.gift.opened .nbody{opacity:.3}
+/* traîneau */
+#sleigh{position:fixed;left:0;z-index:8980;cursor:pointer;filter:drop-shadow(0 6px 8px #0004);will-change:transform;touch-action:manipulation}
+#sleigh svg{display:block;width:100%;height:auto;overflow:visible}
+#sleigh .nleg1{animation:legA .32s ease-in-out infinite alternate} #sleigh .nleg2{animation:legA .32s ease-in-out infinite alternate-reverse}
+#sleigh .ndeer path,#sleigh .narm{transform-box:fill-box;transform-origin:50% 0}
+@keyframes legA{to{transform:rotate(14deg)}}
+#sleigh .narm{transform-box:view-box;transform-origin:222px 38px;animation:wave .45s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(-28deg)}}
+#sleigh .nnose{animation:noseGlow .7s ease-in-out infinite alternate}
+@keyframes noseGlow{to{filter:drop-shadow(0 0 6px #ff1f3d) brightness(1.4)}}
+.hoho{position:fixed;z-index:8995;background:#fff;color:#c8102e;font:400 24px/1 "Lilita One",sans-serif;padding:8px 16px;border-radius:20px;box-shadow:0 6px 18px #0005;pointer-events:none;animation:hohoIn .45s cubic-bezier(.2,1.6,.3,1) both,hohoOut .4s ease 1.4s forwards}
+.hoho::after{content:"";position:absolute;left:24px;bottom:-9px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes hohoIn{from{transform:scale(.3) rotate(-10deg);opacity:0}}
+@keyframes hohoOut{to{transform:translateY(-12px);opacity:0}}
+.dropgift{position:fixed;width:44px;z-index:8985;pointer-events:none;filter:drop-shadow(0 4px 5px #0005)}
+body[data-theme=noel] .song.surprise{animation:surprise .9s ease-in-out 4;border:2px solid #f2c14e;box-shadow:0 0 0 3px #f2c14e,0 0 28px #f2c14eaa!important}
+@keyframes surprise{0%,100%{transform:none}25%{transform:rotate(-1.4deg) scale(1.03)}75%{transform:rotate(1.4deg) scale(1.03)}}
+.raingift{position:fixed;top:0;z-index:8985;pointer-events:none;filter:drop-shadow(0 5px 5px #0005)}
+#bravo.noel b{font-family:"Lilita One",sans-serif;color:#fff;white-space:normal;line-height:1.02;text-shadow:0 5px 0 #8a0a1f,0 0 26px #c8102e,0 0 2px #8a0a1f}
+#bravo.noel span{background:#c8102e}
+body.inplayer #sleigh,body.playing #sleigh{display:none}
+
+/* lutin tricoteur (chargement) */
+body[data-theme=noel] .loading{background:#fff8eef2;color:#7a1020}
+body[data-theme=noel] .loading::before{width:96px;height:96px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%0A%3Cpath d=%22M30 40 L56 6 C60 2 66 6 64 12 L72 40 Z%22 fill=%22%231f7a3a%22/%3E%3Ccircle cx=%2262%22 cy=%228%22 r=%225%22 fill=%22%23f2c14e%22/%3E%0A%3Crect x=%2226%22 y=%2236%22 width=%2250%22 height=%228%22 rx=%224%22 fill=%22%23c8102e%22/%3E%0A%3Cpath d=%22M27 52 L16 44 L30 48 Z M75 52 L86 44 L72 48 Z%22 fill=%22%23f6c9a8%22/%3E%0A%3Ccircle cx=%2251%22 cy=%2254%22 r=%2217%22 fill=%22%23f6c9a8%22/%3E%3Ccircle cx=%2245%22 cy=%2252%22 r=%222.2%22 fill=%22%232b1a12%22/%3E%3Ccircle cx=%2257%22 cy=%2252%22 r=%222.2%22 fill=%22%232b1a12%22/%3E%0A%3Ccircle cx=%2241%22 cy=%2259%22 r=%223%22 fill=%22%23ff9aa8%22 opacity=%22.7%22/%3E%3Ccircle cx=%2261%22 cy=%2259%22 r=%223%22 fill=%22%23ff9aa8%22 opacity=%22.7%22/%3E%0A%3Cpath d=%22M45 61 Q51 66 57 61%22 stroke=%22%232b1a12%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%0A%3Cpath d=%22M32 98 C32 78 40 70 51 70 C62 70 70 78 70 98 Z%22 fill=%22%231f7a3a%22/%3E%3Cpath d=%22M42 72 L51 82 L60 72%22 fill=%22%23c8102e%22/%3E%0A%3Cpath d=%22M36 84 L66 70 M66 84 L36 70%22 stroke=%22%23b08a5a%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%0A%3Ccircle cx=%2266%22 cy=%2270%22 r=%222.6%22 fill=%22%23f2c14e%22/%3E%3Ccircle cx=%2236%22 cy=%2270%22 r=%222.6%22 fill=%22%23f2c14e%22/%3E%0A%3Ccircle cx=%2240%22 cy=%2284%22 r=%225%22 fill=%22%23f6c9a8%22/%3E%3Ccircle cx=%2262%22 cy=%2284%22 r=%225%22 fill=%22%23f6c9a8%22/%3E%3C/svg%3E") center/contain no-repeat;animation:elfKnit .5s ease-in-out infinite alternate}
+body[data-theme=noel] .loading::after{content:"";width:170px;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#c8102e 0 10px,#ffffff 10px 14px,#1f7a3a 14px 24px,#ffffff 24px 28px);box-shadow:inset 0 -3px 0 #0002;transform-origin:left center;animation:scarfGrow 3.2s ease-in-out infinite}
+@keyframes elfKnit{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-3px)}}
+@keyframes scarfGrow{0%{transform:scaleX(.04)}85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:.4}}
+/* boîte à surprise */
+.nsurprise{display:none}
+body[data-theme=noel] .nsurprise{display:block;position:absolute;left:-16%;bottom:-8%;z-index:3;width:40%;min-width:60px;padding:0;border:0;background:none;min-height:0;filter:drop-shadow(0 6px 8px #0005);animation:boxIdle 3s ease-in-out infinite}
+body[data-theme=noel] .nsurprise .ns-q{position:absolute;left:0;right:0;top:58%;text-align:center;font:400 24px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 #0005;pointer-events:none}
+body[data-theme=noel] .nsurprise.shake{animation:boxShake .45s ease-in-out}
+body[data-theme=noel] .nsurprise.pop .nlid,body[data-theme=noel] .nsurprise.pop .nbow{animation:lidFly .7s ease-out forwards}
+@keyframes boxIdle{0%,85%,100%{transform:none}90%{transform:rotate(-8deg)}95%{transform:rotate(7deg)}}
+@keyframes boxShake{0%,100%{transform:none}20%{transform:translateX(-6px) rotate(-12deg)}40%{transform:translateX(6px) rotate(10deg)}60%{transform:translateX(-4px) rotate(-8deg)}80%{transform:translateX(3px) rotate(5deg)}}
+/* bonnet farceur */
+body[data-theme=noel] .halo.hatdrop::after{animation:hatDrop 1.8s cubic-bezier(.3,0,.6,1) both}
+@keyframes hatDrop{0%{transform:rotate(18deg)}22%{transform:translate(-10%,150%) rotate(-30deg)}32%{transform:translate(-14%,120%) rotate(-10deg)}42%{transform:translate(-16%,150%) rotate(-24deg)}62%{transform:translate(-16%,150%) rotate(-24deg)}100%{transform:rotate(18deg)}}
+/* boule à neige */
+body > .deco.snow.swirl i{animation:snowSwirl 2.4s cubic-bezier(.2,.7,.3,1) 1 both}
+@keyframes snowSwirl{0%{transform:translate(0,0)}35%{transform:translate(calc(var(--x) * 5),-30vh) rotate(260deg)}100%{transform:translate(calc(var(--x) * -2),60vh) rotate(540deg)}}
+#snowpile{position:fixed;left:0;right:0;bottom:0;height:0;z-index:39;pointer-events:none;transition:height 1.2s ease;
+  background:radial-gradient(ellipse 14% 70% at 8% 100%,#fff 60%,transparent 62%),radial-gradient(ellipse 18% 85% at 30% 100%,#fff 60%,transparent 62%),radial-gradient(ellipse 16% 75% at 55% 100%,#fff 60%,transparent 62%),radial-gradient(ellipse 18% 90% at 80% 100%,#fff 60%,transparent 62%),radial-gradient(ellipse 12% 70% at 98% 100%,#fff 60%,transparent 62%);
+  filter:drop-shadow(0 -2px 3px #9cc3ff88)}
+body.inplayer #snowpile{display:none}
+/* badge Bonne année */
+.nbadge{display:none}
+body[data-theme=noel] .nbadge{display:inline-block;position:absolute;right:14px;top:-12px;z-index:3;background:#f2c14e;color:#5a3a00;font:400 16px/1 "Lilita One",sans-serif;padding:7px 12px;border-radius:14px;box-shadow:0 4px 0 #b8860b,0 8px 16px #0003;transform:rotate(4deg)}
+body[data-theme=noel] .hero{position:relative}
+/* séance : arrivée d'un renne */
+.narrive{position:fixed;z-index:8995;width:max-content;max-width:min(260px,92vw);display:flex;align-items:center;gap:6px;pointer-events:none;animation:arrive 2.6s ease forwards}
+.narrive .ngift{width:36px;flex-shrink:0}
+.narrive span{background:#fff;color:#c8102e;font:800 13px var(--ffB);padding:4px 9px;border-radius:12px;box-shadow:0 4px 10px #0003;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes arrive{0%{transform:translateY(-20px) scale(.4);opacity:0}18%{transform:translateY(0) scale(1.1);opacity:1}28%{transform:scale(1)}80%{opacity:1}100%{transform:translateY(30px);opacity:0}}
 
 </style>
 </head>
@@ -1106,14 +1200,14 @@ body.nocur #pcur,body.nocur #playhead{visibility:hidden!important}
     <div class="dhead"><div class="dtitle">Paramètres</div><button type="button" class="soft" id="setHelp"><svg class="sm"><use href="#i-help"/></svg>Aide</button></div>
     <div class="dsec">Apparence</div>
     <div class="themes" id="themes">
+      <button type="button" class="th" data-t="noel"><div class="sw noel"></div><span>Noël <em class="new">nouveau</em></span></button>
       <button type="button" class="th" data-t="neon"><div class="sw neon"></div><span>Néon club</span></button>
       <button type="button" class="th" data-t="boule"><div class="sw boule"></div><span>Boule à facettes</span></button>
-      <button type="button" class="th" data-t="scene"><div class="sw scene"></div><span>Scène</span></button>
       <button type="button" class="th" data-t="fete"><div class="sw fete"></div><span>Jour de fête</span></button>
-      <button type="button" class="th" data-t="fiesta"><div class="sw fiesta"></div><span>Fiesta</span></button>
       <button type="button" class="th" data-t="guinguette"><div class="sw guinguette"></div><span>Guinguette</span></button>
-      <button type="button" class="th" data-t="nuit"><div class="sw nuit"></div><span>Nuit <em class="new">nouveau</em></span></button>
+      <button type="button" class="th" data-t="nuit"><div class="sw nuit"></div><span>Nuit</span></button>
     </div>
+    <label class="chk" id="noelFxRow"><input type="checkbox" id="noelFx" checked><span><b>Effets de Noël</b><br><span class="small muted">Cadeau d'accueil, traîneau du Père Noël, morceaux cadeaux, pluie de cadeaux en fin de morceau. Jamais pendant la lecture.</span></span></label>
     <div class="dsec">Son</div>
     <div class="latrow"><span id="latInfo">Retard du son : automatique</span>
       <span class="latbtns"><button type="button" id="latBtn">Mesurer</button><button type="button" id="earBtn" title="Sans micro : pour les enceintes Bluetooth sur iPhone">À l'oreille</button><button type="button" id="latReset" title="Revenir à la valeur annoncée par l'appareil">Auto</button></span></div>
@@ -1533,9 +1627,9 @@ function buildModel(xmlText){
   partEls.forEach((pe,pi)=>{
     const P=parts.find(p=>p.id===pe.getAttribute("id"))||parts[pi];
     const sd=pe.querySelector(":scope > measure staff-details[print-object='no']"); P.hidden=!!sd;
-    let div=1, beats=4, btype=4, transp=null, mrep=0, dyn=89;   // nuance courante (89 = mf)
+    let div=1, beats=4, btype=4, transp=null, mrep=0, dyn=89, fifths=0;   // nuance courante (89 = mf), armure
     const ms=[...pe.querySelectorAll(":scope > measure")];
-    const openTies={};
+    const openTies={}, openSl={}, graceQ={};   // liaisons de prolongation, glissandos en cours, petites notes en attente (par voix)
     ms.forEach((me,mi)=>{
       const M=meas[mi]; if(!M.number) M.number=me.getAttribute("number")||String(mi+1);
       let t=0, maxT=0, lastStart=0; const evs=[]; let hasNotes=false;
@@ -1544,6 +1638,7 @@ function buildModel(xmlText){
           case "attributes":{
             const d=el.querySelector("divisions"); if(d) div=parseFloat(d.textContent);
             const tm=el.querySelector("time"); if(tm&&tm.querySelector("beats")){ beats=parseInt(tm.querySelector("beats").textContent); btype=parseInt(tm.querySelector("beat-type").textContent); }
+            const ky=el.querySelector("key > fifths"); if(ky) fifths=parseInt(ky.textContent)||0;
             const tr=el.querySelector("transpose"); if(tr){ transp={dia:parseInt((tr.querySelector("diatonic")||{}).textContent||0),chr:parseInt((tr.querySelector("chromatic")||{}).textContent||0),oct:parseInt((tr.querySelector("octave-change")||{}).textContent||0)}; P.transpose=transp; }
             const ms_=el.querySelector("measure-style > measure-repeat");
             if(ms_){ if(ms_.getAttribute("type")==="start") mrep=parseInt(ms_.textContent||"1")||1; else mrep=0; }
@@ -1575,13 +1670,12 @@ function buildModel(xmlText){
             if(el.querySelector("coda")) M.coda=true;
             break; }
           case "note":{
-            if(el.querySelector("grace")||el.querySelector("cue")) break;
+            if(el.querySelector("cue")) break;
+            const isGrace=!!el.querySelector(":scope > grace");
+            const vc=((el.querySelector(":scope > voice")||{}).textContent||"1").trim();
             const isChord=!!el.querySelector(":scope > chord");
-            const dur=el.querySelector(":scope > duration")?parseFloat(el.querySelector(":scope > duration").textContent)/div:0;
-            const start=isChord?lastStart:t;
-            if(!isChord){ lastStart=t; t+=dur; maxT=Math.max(maxT,t); }
-            if(el.querySelector(":scope > rest")) break;
-            hasNotes=true;
+            const dur=isGrace?0:el.querySelector(":scope > duration")?parseFloat(el.querySelector(":scope > duration").textContent)/div:0;
+            if(el.querySelector(":scope > rest")){ if(!isGrace){ if(!isChord){ lastStart=t; t+=dur; maxT=Math.max(maxT,t); } graceQ[vc]=[]; } break; }
             let midi=null, drumKey=null;
             const p=el.querySelector(":scope > pitch");
             if(p){
@@ -1593,16 +1687,29 @@ function buildModel(xmlText){
               if(ins && P.unp[ins.getAttribute("id")]!==undefined) drumKey=P.unp[ins.getAttribute("id")];
               else drumKey=38;
             }
+            // petites notes : jouées juste avant la note qui suit (même voix), sans prendre de temps dans la mesure
+            if(isGrace){ const nh=el.querySelector(":scope > notehead");
+              if(!(nh&&/^(x|cross|slash|none)$/.test(nh.textContent.trim())&&!P.isDrum)){ const g={m:midi,d:drumKey,ch:isChord};
+                (graceQ[vc]=graceQ[vc]||[]).push(g);
+                const nt=el.querySelector(":scope > notations"); if(nt&&midi!==null) readOrn(nt,p,fifths,midi,g,openSl,true); }   // petite note glissée vers la note
+              break; }
+            const start=isChord?lastStart:t;
+            if(!isChord){ lastStart=t; t+=dur; maxT=Math.max(maxT,t); }
+            hasNotes=true;
             // tête de note en croix / barre sur un instrument mélodique (claps, chant, rythme) : MuseScore ne la joue pas
-            if(!P.isDrum&&midi!==null){ const nh=el.querySelector(":scope > notehead"); if(nh&&/^(x|cross|circle-x|slash|none)$/.test(nh.textContent.trim())){ hasNotes=true; break; } }
+            if(!P.isDrum&&midi!==null){ const nh=el.querySelector(":scope > notehead"); if(nh&&/^(x|cross|circle-x|slash|none)$/.test(nh.textContent.trim())){ hasNotes=true; const nt=el.querySelector(":scope > notations"); if(nt) readOrn(nt,p,fifths,midi,{},openSl,true); break; } }
             const ties=[...el.querySelectorAll(":scope > tie")].map(x=>x.getAttribute("type"));
             const key=midi!==null?"p"+midi:"d"+drumKey;
             if(ties.includes("stop") && openTies[key]){
+              if(!isChord) graceQ[vc]=[];
+              { const nt=el.querySelector(":scope > notations"); if(nt&&midi!==null) readOrn(nt,p,fifths,midi,openTies[key],openSl,true); }
               openTies[key].dur+=dur;
               if(!ties.includes("start")) delete openTies[key];
               break;
             }
             const ev={m:mi,off:start,dur,midi,drum:drumKey,vel:Math.min(1,0.22+dyn/165)};
+            if(!isChord&&graceQ[vc]&&graceQ[vc].length){ ev.gr=graceQ[vc]; graceQ[vc]=[]; }
+            { const nt=el.querySelector(":scope > notations"); if(nt&&midi!==null){ const o=readOrn(nt,p,fifths,midi,ev,openSl); if(o) ev.orn=o; } }
             if(el.querySelector("accent")) ev.vel=Math.min(1.1,ev.vel+0.15);
             if(el.querySelector("strong-accent")) ev.vel=Math.min(1.15,ev.vel+0.22);
             if(el.querySelector("staccato,staccatissimo")) ev.stacc=true;
@@ -1635,6 +1742,36 @@ function buildModel(xmlText){
     }
   });
   return {doc,concert,title,parts,meas};
+}
+/* ---------- ornements (lecture) : glissando, chute, scoop, doit, trille, mordant ----------
+   o.gl = note d'arrivée du glissando ; o.fall / o.scoop / o.doit / o.plop ; o.tr = trille (écart en demi-tons vers la note du dessus) ;
+   o.mo = mordant (+ : note du dessus, − : note du dessous)                                                                          */
+function keyAlt(fifths,step){ if(fifths>0) return "FCGDAEB".indexOf(step)<fifths?1:0; if(fifths<0) return "BEADGCF".indexOf(step)<-fifths?-1:0; return 0; }
+function neighbor(p,fifths,dir,am){
+  if(!p) return dir>0?2:1;
+  const st=p.querySelector("step").textContent, al=parseFloat((p.querySelector("alter")||{}).textContent||0), oc=parseInt(p.querySelector("octave").textContent);
+  const si=STEPS.indexOf(st); let s2=si+dir, o2=oc; if(s2>6){ s2=0; o2++; } if(s2<0){ s2=6; o2--; }
+  let a2=keyAlt(fifths,STEPS[s2]); if(am){ const A={sharp:1,flat:-1,natural:0,"double-sharp":2,"sharp-sharp":2,"flat-flat":-2}[am.textContent.trim()]; if(A!==undefined) a2=A; }
+  const d=Math.abs((12*(o2+1)+NAT[s2]+a2)-(12*(oc+1)+NAT[si]+al)); return Math.max(1,Math.min(3,d||1));
+}
+function readOrn(nt,p,fifths,midi,ev,openSl,tieOnly){
+  // fin de glissando : la note de départ apprend où elle va
+  nt.querySelectorAll("slide[type=stop],glissando[type=stop]").forEach(g=>{ const k=g.getAttribute("number")||"1", st=openSl[k]; if(st){ const o2=(st.ev.orn=st.ev.orn||{}); o2.gl=midi; if(st.from) o2.glFrom=st.from; delete openSl[k]; } });
+  // début de glissando (sur une note liée : il part du dernier morceau de la note)
+  nt.querySelectorAll("slide[type=start],glissando[type=start]").forEach(g=>{ openSl[g.getAttribute("number")||"1"]={ev,from:tieOnly?ev.dur:0}; });
+  if(tieOnly) return null;
+  const o={};
+  const ar=nt.querySelector("articulations");
+  if(ar){ if(ar.querySelector("falloff")) o.fall=1; if(ar.querySelector("scoop")) o.scoop=1; if(ar.querySelector("doit")) o.doit=1; if(ar.querySelector("plop")) o.plop=1; }
+  const orn=nt.querySelector("ornaments");
+  if(orn){ const am=orn.querySelector("accidental-mark");
+    if(orn.querySelector("trill-mark")) o.tr=neighbor(p,fifths,1,am);
+    else if(orn.querySelector("inverted-mordent")) o.mo=neighbor(p,fifths,1,am);
+    else if(orn.querySelector("mordent")) o.mo=-neighbor(p,fifths,-1,am);
+    else if(orn.querySelector("turn")) o.turn=[neighbor(p,fifths,1),neighbor(p,fifths,-1)];
+    else if(orn.querySelector("inverted-turn")) o.turn=[-neighbor(p,fifths,-1),-neighbor(p,fifths,1)]; }
+  for(const k in o) return o;
+  return null;
 }
 function readSound(s,M,t){
   const tp=s.getAttribute("tempo"); if(tp && (M.tempo===null||t<0.01)) M.tempo=parseFloat(tp);
@@ -2011,13 +2148,22 @@ function soundUI(){
 }
 /* ---------- jeu des notes ---------- */
 function velGain(v){ return 0.1+0.9*Math.pow(Math.max(0,Math.min(1.15,v)),1.6); }
-function playSample(ps, midi, when, dur, vel){
+/* variation de hauteur pendant une note (ornements) : b.pts = [[temps depuis le début (s), écart (demi-tons)], …],
+   b.fade = instant (s) à partir duquel le son s'éteint jusqu'à la fin de la note (chute, doit) */
+function bendParam(prm,base,when,b){
+  const f=x=>base*Math.pow(2,x/12), P=b.pts;
+  prm.setValueAtTime(f(P[0][1]),when); if(P[0][0]>0) prm.setValueAtTime(f(P[0][1]),when+P[0][0]);
+  for(let i=1;i<P.length;i++) prm.exponentialRampToValueAtTime(f(P[i][1]),when+Math.max(P[i][0],P[i-1][0]+0.005));
+}
+function playSample(ps, midi, when, dur, vel, b){
   const r=ps.font&&sampleFor(ps.font,Math.round(midi)); if(!r||!r.e.b) return false;
-  const src=AC.createBufferSource(); src.buffer=r.e.b; src.playbackRate.value=r.rate*Math.pow(2,(midi-Math.round(midi))/12);
+  const src=AC.createBufferSource(); src.buffer=r.e.b; const base=r.rate*Math.pow(2,(midi-Math.round(midi))/12); src.playbackRate.value=base;
+  if(b&&b.pts) bendParam(src.playbackRate,base,when,b);
   const g=AC.createGain(), env=ps.env, peak=velGain(vel)*env.lvl;
-  const end=when+Math.max(dur,env.a+0.03), stopAt=Math.min(when+r.e.b.duration/r.rate, end+env.r*4);
+  const end=when+Math.max(dur,env.a+0.03); let stopAt=Math.min(when+r.e.b.duration/r.rate, end+env.r*4);
   g.gain.setValueAtTime(0,when); g.gain.linearRampToValueAtTime(peak,when+env.a);
-  g.gain.setValueAtTime(peak,end); g.gain.setTargetAtTime(0,end,env.r/3);
+  if(b&&b.fade!==undefined){ g.gain.setValueAtTime(peak,when+Math.max(env.a,b.fade)); g.gain.linearRampToValueAtTime(0.0001,end); stopAt=Math.min(stopAt,end+0.02); }
+  else { g.gain.setValueAtTime(peak,end); g.gain.setTargetAtTime(0,end,env.r/3); }
   src.connect(g); g.connect(ps.gain); src.start(when); src.stop(Math.max(stopAt,when+0.05));
   return true;
 }
@@ -2030,15 +2176,17 @@ function playHit(ps, key, when, vel){
   return true;
 }
 
-function synthNote(dest, midi, when, dur, vel, program){
+function synthNote(dest, midi, when, dur, vel, program, b){
   const ac=AC, f=440*Math.pow(2,(midi-69)/12);
   const o=ac.createOscillator(), g=ac.createGain(), flt=ac.createBiquadFilter();
   const brass=program>=57&&program<=64, reed=program>=65&&program<=72, pipe=program>=73&&program<=80, bass=program>=33&&program<=40||program===59;
   o.type=pipe?"triangle":reed?"square":brass||bass?"sawtooth":"triangle";
   o.frequency.value=f; flt.type="lowpass"; flt.frequency.value=Math.min(8000,f*(brass?6:reed?5:4)); flt.Q.value=0.7;
-  const a=0.015, r=0.08, peak=0.18*vel;
+  if(b&&b.pts) bendParam(o.frequency,f,when,b);
+  const a=0.015, r=b&&b.fade!==undefined?0.01:0.08, peak=0.18*vel;
   g.gain.setValueAtTime(0,when); g.gain.linearRampToValueAtTime(peak,when+a);
-  g.gain.setValueAtTime(peak*0.85,when+Math.max(a,dur-r)); g.gain.linearRampToValueAtTime(0,when+dur+r);
+  if(b&&b.fade!==undefined){ g.gain.setValueAtTime(peak,when+Math.max(a,b.fade)); g.gain.linearRampToValueAtTime(0,when+dur); }
+  else { g.gain.setValueAtTime(peak*0.85,when+Math.max(a,dur-r)); g.gain.linearRampToValueAtTime(0,when+dur+r); }
   o.connect(flt); flt.connect(g); g.connect(dest); o.start(when); o.stop(when+dur+r+0.05);
 }
 function noise(dest, when, dur, gain, hp, lp){
@@ -2257,6 +2405,7 @@ async function renderScore(){
     c.hide();
   }catch(e){ console.warn("cursor",e); }
   decorateSvg(host);
+  try{ drawArtics(host,xml); }catch(e){ console.warn("articulations",e); }
   buildGeometry();
   try{ drawStructure(host); drawLoopMarks(); }catch(e){ console.warn("structure",e); }
   try{ if(typeof annDraw==="function") annDraw(); }catch(e){ console.warn("annotations",e); }
@@ -2373,6 +2522,53 @@ function drawStructure(host){
     if(M.repStart){ if(G.sysFirst[m.sys]===mi) bar(XS-U*3.6,XS+U*0.6,Y,U); else bar(X-U*0.2,X+U*1.7,Y,U); }
     if(endHere) paint(o=>o.x>=X-2&&o.x+o.w<=X2+2&&o.y+o.h<=Y-U*0.2&&o.y>=Y-U*7&&(o.t===null?(o.w<=U*0.5||o.h<=U*0.5):/^\d+[.,]?(\s*[,.]\s*\d+[.,]?)*$/.test(o.t)));
   });
+}
+/* chutes, scoops, doits et plops : la bibliothèque d'affichage les lit mais ne les dessine pas → on les trace nous-mêmes,
+   à côté de la tête de note (même dessin que MuseScore : petite courbe) */
+const ART_KINDS=["falloff","scoop","doit","plop"];
+function artMarks(xml){
+  const doc=new DOMParser().parseFromString(xml,"application/xml"), pe=doc.querySelector("score-partwise > part"), out=[]; if(!pe) return out;
+  let div=1;
+  [...pe.querySelectorAll(":scope > measure")].forEach((me,mi)=>{ let t=0, last=0;
+    for(const c of me.children){
+      if(c.tagName==="attributes"){ const d=c.querySelector("divisions"); if(d) div=parseFloat(d.textContent)||1; }
+      else if(c.tagName==="backup"){ t-=parseFloat(c.querySelector("duration").textContent)/div; }
+      else if(c.tagName==="forward"){ t+=parseFloat(c.querySelector("duration").textContent)/div; }
+      else if(c.tagName==="note"){ const ch=c.querySelector(":scope > chord"), gr=c.querySelector(":scope > grace"), du=c.querySelector(":scope > duration");
+        const st=ch?last:t; if(!ch&&!gr){ last=t; t+=(du?parseFloat(du.textContent):0)/div; }
+        if(gr) continue; const ar=c.querySelector(":scope > notations > articulations"); if(!ar) continue;
+        const k=ART_KINDS.filter(n=>ar.querySelector(n)); if(!k.length) continue;
+        const p=c.querySelector(":scope > pitch"); let midi=null;
+        if(p){ midi=12*(parseInt(p.querySelector("octave").textContent)+1)+NAT[STEPS.indexOf(p.querySelector("step").textContent)]+parseFloat((p.querySelector("alter")||{}).textContent||0); }
+        out.push({mi,off:st,kinds:k,midi}); }
+    } });
+  return out;
+}
+function drawArtics(host,xml){
+  const o=S.osmd; if(!o||!o.GraphicSheet) return; const marks=artMarks(xml); if(!marks.length) return;
+  const NS="http://www.w3.org/2000/svg";
+  for(const mk of marks){
+    const row=o.GraphicSheet.MeasureList[mk.mi]; if(!row) continue;
+    let hit=null, any=null;
+    for(const gm of row){ if(!gm) continue;
+      for(const se of gm.staffEntries){ const ts=se.relInMeasureTimestamp; if(!ts||Math.abs(ts.RealValue*4-mk.off)>1e-3) continue;
+        for(const gve of se.graphicalVoiceEntries){ for(const gn of gve.notes){ const sn=gn.sourceNote; if(!sn||sn.isRest&&sn.isRest()) continue; any=any||gn;
+          if(mk.midi!==null&&sn.halfTone!==undefined&&(sn.halfTone+12===mk.midi||sn.halfTone===mk.midi)) hit=gn; } } } }
+    const gn=hit||any; if(!gn||!gn.getSVGGElement) continue;
+    const g=gn.getSVGGElement(); if(!g) continue;
+    g.querySelectorAll(".vf-notehead").forEach((nh,i,all)=>{
+      let bb; try{ bb=nh.getBBox(); }catch(e){ return; } if(!bb||!bb.width) return;
+      const sp=Math.max(4,bb.height), x1=bb.x, x2=bb.x+bb.width, yc=bb.y+bb.height/2;
+      for(const k of mk.kinds){ let d="";
+        if(k==="falloff") d=`M${x2+sp*0.2} ${yc+sp*0.15} Q${x2+sp*1.05} ${yc+sp*0.2} ${x2+sp*1.45} ${yc+sp*1.5}`;
+        if(k==="doit") d=`M${x2+sp*0.2} ${yc-sp*0.15} Q${x2+sp*1.05} ${yc-sp*0.2} ${x2+sp*1.45} ${yc-sp*1.5}`;
+        if(k==="scoop") d=`M${x1-sp*1.3} ${yc+sp*1.15} Q${x1-sp*0.85} ${yc+sp*0.15} ${x1-sp*0.2} ${yc+sp*0.1}`;
+        if(k==="plop") d=`M${x1-sp*1.3} ${yc-sp*1.15} Q${x1-sp*0.85} ${yc-sp*0.15} ${x1-sp*0.2} ${yc-sp*0.1}`;
+        const pa=document.createElementNS(NS,"path"); pa.setAttribute("d",d); pa.setAttribute("class","deco art-"+k);
+        pa.setAttribute("fill","none"); pa.setAttribute("stroke","#000"); pa.setAttribute("stroke-width",(sp*0.13).toFixed(2)); pa.setAttribute("stroke-linecap","round");
+        nh.parentNode.appendChild(pa); }
+    });
+  }
 }
 function decorateSvg(host){
   const NS="http://www.w3.org/2000/svg";
@@ -2706,7 +2902,7 @@ async function play(noCount){
     toast("Pensez à mesurer la latence de votre enceinte (Paramètres › Son › Mesurer) : toutes les barres de lecture se calent sur votre son",6000); }
   if(!S.model) return;
   endPeek();
-  const ac=audio(); if(ac.state!=="running") await ac.resume();
+  const ac=audio(); if(ac.state!=="running") await resumeAC(1500);
   const lr=loopRange();
   S.loopArmed=!!lr&&curSeq>=lr[0]&&curSeq<=lr[1];
   if(!S.resume||!S.playFrom) S.playFrom={k:curSeq,off:curOff}; S.resume=false;
@@ -2812,15 +3008,63 @@ function schedule(){
       const when=t0+ev.off*qs-LD; if(when<late) continue; let dur=Math.max(0.05,ev.dur*qs*(ev.stacc?0.5:0.95));
       const ps=S.parts[ev.p]; if(!ps) continue;
       const hw=when+(Math.random()-0.5)*(ps.env.hum||0), hv=ev.vel*(0.97+Math.random()*0.06);   // jeu « humain » : micro-écarts
+      const PM=S.model.parts[ev.p];
+      if(ev.gr) playGraces(ps,ev.gr,Math.max(when,hw),hv,PM.program,qs);   // petites notes : juste avant le temps
       if(ev.drum!==null && ev.drum!==undefined){ if(!playHit(ps,ev.drum,hw,hv)) drum(ps.gain,ev.drum,hw,hv); continue; }
       if(ev.midi===null) continue;
+      if(ev.orn){ playOrn(ps,ev,Math.max(when,hw),dur,hv,PM,qs); continue; }
       if(playSample(ps,ev.midi,Math.max(when,hw),dur,hv)) continue;
-      synthNote(ps.gain,ev.midi,when,dur,ev.vel,S.model.parts[ev.p].program);
+      synthNote(ps.gain,ev.midi,when,dur,ev.vel,PM.program);
     }
     if(S.clickOn){ const beat=qs*(4/M.beatType); for(let b=0;b*beat<M.len*qs-1e-6;b++){ const w=t0+b*beat-LD; if(w>=S.nextCtx-LD-1e-6&&w>=late) click(w,b===0); } }
     S.nextCtx=t0+M.len*qs;
     { const L=loopState(); S.nextSeq=lpNext(S.nextSeq,L); lpCommit(L); }   /* boucle : pas de décompte, la musique s'enchaîne */
   }
+}
+/* ---------- ornements (jeu) ----------
+   Tout se passe à l'intérieur de la durée écrite de la note (sauf les petites notes, jouées juste avant le temps) :
+   la position, le curseur et la synchro de la séance ne changent pas.                                              */
+function note1(ps,midi,w,d,v,prog,b){ if(!playSample(ps,midi,w,d,v,b)) synthNote(ps.gain,midi,w,d,v*0.92,prog,b); }
+function graceDur(qs){ return Math.max(0.045,Math.min(0.085,qs/6)); }
+function playGraces(ps,gr,w,v,prog,qs){
+  const slots=[]; gr.forEach(g=>{ if(g.ch&&slots.length) slots[slots.length-1].push(g); else slots.push([g]); });
+  const gd=graceDur(qs), now=AC.currentTime;
+  slots.forEach((sl,i)=>{ const t=w-(slots.length-i)*gd; if(t<now) return;
+    sl.forEach(g=>{ if(g.d!==null&&g.d!==undefined){ if(!playHit(ps,g.d,t,v*0.7)) drum(ps.gain,g.d,t,v*0.7); }
+      else if(g.orn&&g.orn.gl!==undefined&&g.orn.gl!==g.m){ const t2=Math.max(now,w-2*gd); note1(ps,g.m,t2,w-t2+0.01,v*0.85,prog,{pts:[[0,0],[(w-t2)*0.25,0],[w-t2,g.orn.gl-g.m]]}); }
+      else if(g.m!==null&&g.m!==undefined) note1(ps,g.m,t,gd*1.1,v*0.85,prog); }); });
+}
+/* glissando continu (coulisse, cordes, voix) ou par demi-tons (clés, pistons), comme MuseScore */
+function glissPortamento(P){ return /tromb|posaun|violon|violin|viola|alto \(cordes|cello|contreb|voix|voice|chant|slide/i.test(P.name+" "+P.sounds)||(P.program>=41&&P.program<=55)||P.program===58; }
+function playOrn(ps,ev,w,dur,v,P,qs){
+  const o=ev.orn, m=ev.midi, prog=P.program, full=Math.max(0.06,ev.dur*qs*0.98);
+  // trille : alternance rapide, on finit sur la note écrite
+  if(o.tr){ let st=qs/8; if(st<0.055) st=qs/6; if(st<0.055) st=qs/4; st=Math.max(st,0.05);
+    let n=Math.max(3,Math.floor(full/st)); if(n%2===0) n--;
+    for(let i=0;i<n;i++){ const last=i===n-1, t=w+i*st; note1(ps,m+(i%2?o.tr:0),t,last?Math.max(st,full-i*st):st*1.08,v*(i%2?0.86:0.95),prog); }
+    return; }
+  // mordant et gruppetto : quelques notes très rapides au début, puis la note
+  if(o.mo||o.turn){ const seq=o.mo?[m,m+o.mo]:[m+o.turn[0],m,m-o.turn[1]], sd=Math.min(graceDur(qs)*0.9,dur/(seq.length+1));
+    seq.forEach((x,i)=>note1(ps,x,w+i*sd,sd*1.08,v*0.9,prog)); note1(ps,m,w+seq.length*sd,Math.max(0.05,dur-seq.length*sd),v,prog); return; }
+  // glissando vers la note suivante
+  if(o.gl!==undefined&&o.gl!==null&&o.gl!==m){
+    const hold=Math.max(Math.min(full*0.3,0.15),full-0.6,(o.glFrom||0)*qs*0.98), span=full;
+    if(glissPortamento(P)){ note1(ps,m,w,span,v,prog,{pts:[[0,o.scoop?-3:0],[Math.min(hold,0.1),0],[hold,0],[span,o.gl-m]]}); return; }
+    const dir=o.gl>m?1:-1, steps=Math.abs(o.gl-m), mids=[]; for(let i=1;i<steps;i++) mids.push(m+dir*i);
+    if(!mids.length){ note1(ps,m,w,dur,v,prog); return; }
+    let sub=(span-hold)/mids.length, list=mids;
+    if(sub<0.035){ const k=Math.ceil(0.035/sub); list=mids.filter((x,i)=>i%k===k-1||i===mids.length-1); sub=(span-hold)/list.length; }
+    note1(ps,m,w,hold+sub*0.15,v,prog);
+    list.forEach((x,i)=>note1(ps,x,w+hold+i*sub,sub*1.15,v*0.8,prog));
+    return; }
+  // scoop / plop (attaque) et chute / doit (fin de note) : la hauteur varie pendant la note
+  const pts=[[0,0]], b={pts}; let d=dur;
+  if(o.scoop||o.plop){ pts[0][1]=o.scoop?-3:4; pts.push([Math.min(0.11,dur*0.45),0]); }
+  if(o.fall){ const h=Math.max(pts[pts.length-1][0],Math.min(dur*0.45,0.12)), F=Math.max(0.24,dur-h);
+    pts.push([h,0],[h+F*0.45,-1.5],[h+F,-8]); b.fade=h; d=h+F; }
+  else if(o.doit){ const h=Math.max(pts[pts.length-1][0],dur*0.5,dur-0.25), F=Math.max(0.2,dur-h);
+    pts.push([h,0],[h+F,5]); b.fade=h+F*0.3; d=h+F; }
+  note1(ps,m,w,d,v,prog,pts.length>1?b:undefined);
 }
 /* horloge lissée : l'horloge audio avance par paquets, on la recale en douceur sur performance.now() */
 const CLK={off:null};
@@ -3106,17 +3350,33 @@ $("backBtn").onclick=()=>{ if(SY.role==="f"){ lockedToast("🔒 C'est le chef qu
   w.addEventListener("pointermove",e=>{ if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8) S.dragged=true; });
   w.addEventListener("click",onScoreClick); })();
 /* ---------- thèmes ---------- */
+/* Thème de Noël (« pull moche ») — un seul réglage, à changer ici chaque année, sans rien recréer :
+     NOEL = "oui"  : Noël est proposé ; à la première ouverture de chaque saison, tout le monde y passe une fois
+                     (ensuite chacun garde le thème qu'il choisit).
+     NOEL = "non"  : Noël disparaît de la liste ; ceux qui l'avaient repassent en Néon club.
+     NOEL = "auto" : comme « oui » entre NOEL_DU et NOEL_AU (jour/mois), comme « non » le reste de l'année : rien à faire chaque année. */
+const NOEL="oui", NOEL_DU="01/12", NOEL_AU="06/01";
+function noelOn(d){ if(NOEL==="oui") return true; if(NOEL!=="auto") return false;
+  d=d||new Date(); const md=x=>{ const [j,m]=x.split("/").map(Number); return m*100+j; }, v=(d.getMonth()+1)*100+d.getDate(), a=md(NOEL_DU), b=md(NOEL_AU);
+  return a<=b?(v>=a&&v<=b):(v>=a||v<=b); }
+function noelSeason(d){ d=d||new Date(); return String(d.getMonth()>=6?d.getFullYear():d.getFullYear()-1); }   // saison « 2026 » = de juillet 2026 à juin 2027
+const THEMES=["noel","neon","boule","fete","guinguette","nuit"];
 function setTheme(t){
-  if(!["neon","boule","scene","fete","fiesta","guinguette","nuit"].includes(t)) t="neon";
+  if(t==="noel"&&!noelOn()) t="neon";
+  if(!THEMES.includes(t)) t=noelOn()?"noel":"neon";   // anciens thèmes retirés (Scène, Fiesta) : Noël en saison, sinon Néon club
   document.body.dataset.theme=t; store("banda.theme",t);
-  const img=(t==="fete"||t==="fiesta")?IMG.white:IMG.ball; $("logoImg").src=img; $("heroImg").src=img;
+  const img=(t==="fete")?IMG.white:IMG.ball; $("logoImg").src=img; $("heroImg").src=img;
   document.querySelectorAll("#themes .th").forEach(b=>b.classList.toggle("sel",b.dataset.t===t));
-  const tc={neon:"#050507",boule:"#0b0a26",scene:"#1b1c20",fete:"#e0218a",fiesta:"#ff3d7f",guinguette:"#0c1626",nuit:"#111214"}[t];
+  const tc={noel:"#c8102e",neon:"#050507",boule:"#0b0a26",fete:"#e0218a",guinguette:"#0c1626",nuit:"#111214"}[t];
   if(window.fxThemeChanged) fxThemeChanged(t);
   let m=document.querySelector('meta[name=theme-color]'); if(!m){ m=document.createElement("meta"); m.name="theme-color"; document.head.appendChild(m); } m.content=tc;
 }
+{ const nb=document.querySelector('#themes .th[data-t="noel"]'); if(nb&&!noelOn()) nb.remove(); }
 document.querySelectorAll("#themes .th").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
-setTheme(store("banda.theme")||"neon");
+{ let t=store("banda.theme");
+  // une fois par saison de Noël : tout le monde passe en Noël (ensuite chacun garde son choix)
+  if(noelOn()&&store("banda.noelSeason")!==noelSeason()){ store("banda.noelSeason",noelSeason()); t="noel"; }
+  setTheme(t||(noelOn()?"noel":"neon")); }
 $("playBtn").onclick=()=>{ S.playing?pause():play(); };
 $("stopBtn").onclick=()=>stop();
 function narrow(){ return vmm("(max-width: 820px), (max-height: 500px) and (pointer: coarse)"); }
@@ -3456,6 +3716,7 @@ async function keepAwake(on){
 }
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState!=="visible") return;
+  SY.visibleAt=performance.now();
   if(SY.role||S.playing) keepAwake(true);
   if(SY.role==="f"){ SY.samples=[]; burstPing(); send({t:"need"}); }
 });
@@ -3466,16 +3727,18 @@ document.addEventListener("visibilitychange",()=>{
    Pour tester avec peu de téléphones : ajouter ?arbre=2x2 à l'adresse (2 hôtes de 2 invités).            */
 const ARBRE={MAX_HOTES:4, MAX_INVITES_PAR_HOTE:4, PROFONDEUR_MAX:2};
 (function(){ const m=location.search.match(/[?&]arbre=(\d+)x(\d+)/); if(m){ ARBRE.MAX_HOTES=+m[1]; ARBRE.MAX_INVITES_PAR_HOTE=+m[2]; } })();
-/* Serveurs relais facultatifs pour les réseaux 4G/5G qui bloquent les liaisons directes (TURN).
-   Laisser null pour le fonctionnement actuel. Exemple : [{urls:"stun:stun.l.google.com:19302"},{urls:"turn:…",username:"…",credential:"…"}] */
-const ICE_SERVERS=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]},{urls:"stun:stun.cloudflare.com:3478"},
-  {urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478","turn:eu-0.turn.peerjs.com:3478?transport=tcp"],username:"peerjs",credential:"peerjsp"}];
+/* Serveurs de mise en liaison directe (STUN) et relais facultatifs pour les réseaux 4G/5G qui bloquent les liaisons directes (TURN).
+   Les anciens relais TURN gratuits de PeerJS (turn.peerjs.com) n'existent plus (décembre 2026) : ils sont retirés.
+   Sans TURN, quand la liaison directe échoue, le relais internet (MQTT, ci-dessous) prend le relais en quelques secondes.
+   Pour ajouter un TURN (ex. compte gratuit ExpressTURN ou Metered) : {urls:"turn:…:3478",username:"…",credential:"…"} dans TURN_SERVERS. */
+const TURN_SERVERS=[];
+const ICE_SERVERS=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]},{urls:"stun:stun.cloudflare.com:3478"}].concat(TURN_SERVERS);
 /* ===== Relais internet (secours) =====
    Quand la liaison directe entre téléphones (WebRTC) n'aboutit pas — 4G, wifi qui isole les appareils, pare-feu —
    le musicien passe automatiquement par un serveur public gratuit (MQTT sur WebSocket sécurisé), sans compte.
    Le chef écoute en permanence sur ces serveurs. Les messages sont les mêmes ; seul le chemin change. */
 const MQ_BROKERS=[{id:"hivemq",url:"wss://broker.hivemq.com:8884/mqtt"},{id:"emqx",url:"wss://broker.emqx.io:8084/mqtt"},{id:"shiftr",url:"wss://public.cloud.shiftr.io",user:"public",pass:"public"}];
-const MQ_SECOURS_S=10;   // délai avant d'essayer le relais si la liaison directe ne s'est pas faite
+const MQ_SECOURS_S=5;   // délai avant d'essayer le relais si la liaison directe ne s'est pas faite
 var MQ={clients:{},conns:new Map(),chefT:0};
 function mqBrokers(){ const m=location.search.match(/[?&]mqtt=([^&]+)/); return m?[{id:"test",url:decodeURIComponent(m[1])}]:MQ_BROKERS; }
 function mqBase(code){ return "afc-banda-familia/v1/"+(code||SY.code); }
@@ -3561,7 +3824,7 @@ const DIAG_STEPS=[["srv","Serveur de mise en relation"],["chef","Séance trouvé
 function diagReset(){ DIAG.st={}; DIAG.cand={host:0,srflx:0,relay:0}; DIAG.pair=""; DIAG.ice=""; DIAG.t0=performance.now(); diagDraw(); }
 function diag(k,state,txt){ DIAG.st[k]={state,txt:txt||"",at:Math.round((performance.now()-DIAG.t0)/100)/10}; diagDraw(); }
 function netType(){ const c=navigator.connection; if(!c) return "inconnu"; return (c.type&&c.type!=="unknown"?c.type:"")+(c.effectiveType?" ("+c.effectiveType+")":""); }
-function candName(){ const c=DIAG.cand; return ["wifi local "+(c.host?"✓":"✗"),"internet "+(c.srflx?"✓":"✗"),"relais TURN "+(c.relay?"✓":"✗")].join(" · "); }
+function candName(){ const c=DIAG.cand; return ["wifi local "+(c.host?"✓":"✗"),"internet "+(c.srflx?"✓":"✗")].concat(TURN_SERVERS.length?["relais TURN "+(c.relay?"✓":"✗")]:[]).join(" · "); }
 /* suit la liaison WebRTC (ICE) d'une connexion PeerJS */
 function watchIce(conn,cb){
   let tries=0; const hook=()=>{ const pc=conn.peerConnection; if(!pc){ if(tries++<30) setTimeout(hook,100); return; }
@@ -3582,7 +3845,7 @@ async function icePair(pc){
 }
 function diagText(){
   const L=["Banda "+(window.BANDA_VERSION||"")+" · "+(SY.role==="m"?"chef":SY.role==="f"?"musicien":"hors séance")+" · séance "+(SY.code||"-"),
-    "Appareil : "+navigator.userAgent.replace(/\s*\(KHTML[^)]*\)/,""),"Réseau : "+netType()+" · en ligne : "+(navigator.onLine?"oui":"non")];
+    "Appareil : "+navigator.userAgent.replace(/\s*\(KHTML[^)]*\)/,""),"Réseau : "+netType()+" · en ligne : "+(navigator.onLine?"oui":"non")+" · son : "+(AC?AC.state:"pas encore")+(SY.chefVer?" · version du chef : "+SY.chefVer:"")];
   if(SY.role==="f"){ DIAG_STEPS.forEach(([k,n])=>{ const s=DIAG.st[k]; L.push((s?(s.state==="ok"?"✔":s.state==="err"?"✖":"…"):"·")+" "+n+(s?" — "+s.txt+" ("+s.at+" s)":"")); });
     L.push("Candidats : "+candName()); if(DIAG.pair) L.push("Liaison retenue : "+DIAG.pair); if(DIAG.ice) L.push("État ICE : "+DIAG.ice); }
   L.push("Relais internet joints : "+(mqConnected().join(", ")||"aucun"));
@@ -3622,13 +3885,13 @@ function chefNowMs(){ return SY.role==="m"?performance.now():(SY.offset===null?n
 function ctxToMs(ctx){ smoothNow(); return (ctx-CLK.off)*1000; }          // temps audio local -> horloge locale (ms)
 function masterMsToCtx(ms){ smoothNow(); return (ms-SY.offset)/1000+CLK.off; } // horloge du chef -> temps audio local
 function treeTotal(){ let n=0; for(const c of accepted()) n+=1+(c.n||0); return n; }
-function treeWho(){ const out=[]; for(const c of accepted()){ out.push({dev:c.dev,part:c.part||"?",mq:!!c.conn.mq}); (c.who||[]).forEach(w=>out.push(w)); } return out; }
+function treeWho(){ const out=[]; for(const c of accepted()){ out.push({dev:c.dev,part:c.part||"?",mq:!!c.conn.mq,ver:c.ver}); (c.who||[]).forEach(w=>out.push(w)); } return out; }
 function treeParts(){ const out=[]; for(const c of accepted()){ out.push(c.part||"?"); (c.parts||[]).forEach(p=>out.push(p)); } return out; }
 function treeDepthUsed(){ return accepted().some(c=>(c.n||0)>0)?2:1; }
 
 /* -- liens enfants (chef et hôtes) -- */
 function setupChildConn(conn){
-  const c={conn,acc:false,part:"?",lead:0,n:0}; SY.peers.set(conn.peer,c);
+  const c={conn,acc:false,part:"?",lead:0,n:0,lastRx:performance.now()}; SY.peers.set(conn.peer,c);
   if(SY.role==="m"){ const C=DIAG.chef, hh=()=>new Date().toTimeString().slice(0,8), tag=()=>c.part&&c.part!=="?"?c.part:"téléphone "+conn.peer.slice(-4);
     C.tries++; C.last.push(hh()+" … connexion de "+tag()+(conn.mq?" (relais internet)":"")); diagDraw(); let done=false;
     watchIce(conn,{local:true,state:s=>{ if(done) return; if(s==="connected"||s==="completed"){ done=true; C.ok++; C.last.push(hh()+" ✔ "+tag()+" relié"); diagDraw(); }
@@ -3643,8 +3906,10 @@ function setupChildConn(conn){
 }
 function admit(from,d){
   const c=SY.peers.get(from); if(!c) return;
-  Object.assign(c,{part:d.part||"?",lead:d.lead||0,dev:d.dev||null});
+  Object.assign(c,{part:d.part||"?",lead:d.lead||0,dev:d.dev||null,ver:d.ver||"?"});
   const avoid=d.avoid||[];
+  // place libérée tout de suite par les téléphones muets depuis plus de 5 s (veille, batterie, réseau perdu)
+  for(const [id,x] of [...SY.peers.entries()]) if(id!==from&&x.acc&&!(x.conn&&x.conn.mq)&&performance.now()-(x.lastRx||0)>5000){ SY.peers.delete(id); try{ x.conn.close(); }catch(e){} }
   if(SY.role==="m"){
     if(c.conn.mq) return accepted().length<40?acceptChild(from,d):sendTo(from,{t:"full",max:40});
     if(accepted().filter(x=>!x.conn.mq).length<ARBRE.MAX_HOTES) return acceptChild(from,d);
@@ -3662,13 +3927,13 @@ function admit(from,d){
 }
 function acceptChild(from,d){
   const c=SY.peers.get(from); c.acc=true;
-  sendTo(from,{t:"welcome",depth:(SY.role==="m"?0:SY.depth)+1});
+  sendTo(from,{t:"welcome",depth:(SY.role==="m"?0:SY.depth)+1,ver:SY.role==="m"?(window.BANDA_VERSION||""):(SY.chefVer||"")});
   if(S.src&&d.sid!==S.src.sid) sendSongTo(from);
   if(SY.role==="m") sendTo(from,stateMsg({})); else if(SY.lastRaw) sendTo(from,SY.lastRaw);
-  sessUI(); reportUp(); if(window.fxBurst&&SY.role==="m") fxBurst({n:70});
+  sessUI(); reportUp(); if(window.fxBurst&&SY.role==="m") fxBurst({n:70}); if(window.noelArrive) noelArrive(d.part);
 }
 function onChildMsg(d,from){
-  const c=SY.peers.get(from); if(!c) return;
+  const c=SY.peers.get(from); if(!c) return; c.lastRx=performance.now();
   if(d.t==="ping"){ const m=chefNowMs(); if(m!==null) sendTo(from,{t:"pong",c:d.c,m}); return; }
   if(d.t==="hello"){ admit(from,d); return; }
   if(!c.acc) return;
@@ -3685,12 +3950,12 @@ function onChildMsg(d,from){
 /* un hôte résume ses invités au chef : nombre, parties, plus grand retard d'enceinte */
 function reportUp(){
   if(SY.role!=="f") return;
-  const a=accepted(); send({t:"tree",n:a.length,parts:a.map(c=>c.part||"?"),who:a.map(c=>({dev:c.dev,part:c.part||"?"})),lead:a.reduce((m,c)=>Math.max(m,c.lead||0),0)});
+  const a=accepted(); send({t:"tree",n:a.length,parts:a.map(c=>c.part||"?"),who:a.map(c=>({dev:c.dev,part:c.part||"?",ver:c.ver})),lead:a.reduce((m,c)=>Math.max(m,c.lead||0),0)});
 }
 
 /* ---------- chef ---------- */
 async function startMaster(){
-  const ac=audio(); try{ await ac.resume(); }catch(e){}
+  await resumeAC(1500);   // jamais d'attente sans fin : si le son reste bloqué (iPhone), un toucher le relancera
   leaveSession(true);
   SY.code=newCode(); SY.epoch=1; DIAG.chef={tries:0,ok:0,fail:0,last:[]}; DIAG.cand={host:0,srflx:0,relay:0}; claimChef(0,true);
 }
@@ -3756,6 +4021,24 @@ setInterval(()=>{
   if(sil>=CHEF_ABSENT_S&&!SY.goneWait&&box.hidden){ box.hidden=false; try{ navigator.vibrate&&navigator.vibrate([80,60,80]); }catch(e){} }
   if(!box.hidden){ $("chefGoneT").textContent="Le chef ne répond plus depuis "+Math.round(sil)+" s."; $("chefGoneS").textContent="Prendre la direction ? Le premier qui accepte devient chef, les autres le suivent automatiquement."; }
 },1000);
+/* Liaisons silencieuses : un téléphone qui s'éteint, se met en veille ou perd le réseau ne « ferme » pas toujours sa liaison.
+   - musicien : plus aucun message de son parent (chef ou relais) depuis LIEN_MUET_S secondes → il se reconnecte ;
+   - chef / relais : un enfant muet depuis LIEN_MUET_S + 2 s est retiré (sinon on enverrait les nouveaux vers un relais disparu). */
+const LIEN_MUET_S=7;
+let LIEN_TICK=0;
+setInterval(()=>{
+  const now=performance.now(), lag=now-LIEN_TICK; LIEN_TICK=now;
+  if(document.hidden) return;
+  // page bloquée un moment (dessin d'une grosse partition, téléphone lent) : les messages arrivés entre-temps ne sont pas encore lus
+  if(lag>2500){ if(SY.lastRx) SY.lastRx=now; for(const c of SY.peers.values()) c.lastRx=now; return; }
+  if(SY.role==="f"&&SY.conn&&SY.conn.open&&SY.lastRx&&now-SY.lastRx>LIEN_MUET_S*1000&&now-(SY.visibleAt||0)>3000){
+    diag("ice","err","plus de nouvelles du "+(SY.depth>1?"relais":"chef")+" depuis "+Math.round((now-SY.lastRx)/1000)+" s : reconnexion");
+    const c=SY.conn; SY.conn=null; try{ c.close(); }catch(e){} SY.lastRx=0; parentLost(); }
+  if(SY.role==="m"||SY.role==="f"){ let ch=false;
+    for(const [id,c] of [...SY.peers.entries()]){ if(c.conn&&c.conn.mq) continue;
+      if(now-(c.lastRx||now)>(LIEN_MUET_S+2)*1000){ SY.peers.delete(id); try{ c.conn.close(); }catch(e){} ch=true; } }
+    if(ch){ sessUI(); reportUp(); } }
+},1000);
 function chefSilence(){ return (performance.now()-Math.max(SY.lastStateAt||0,SY.followSince||0))/1000; }
 function requestChef(){
   if(SY.role!=="f") return;
@@ -3810,7 +4093,7 @@ function bandaNoChef(){ const box=$("chefGone"); if(!box) return;
   $("chefGoneT").textContent="Personne ne dirige la séance BANDA."; $("chefGoneS").textContent="Prendre la direction ? Les musiciens qui arrivent vous rejoindront automatiquement.";
   box.hidden=false; }
 async function startBandaChef(){
-  const ac=audio(); try{ await ac.resume(); }catch(e){}
+  await resumeAC(1500);
   leaveSession(true); SY.bandaAsk=false;
   SY.code=CODE_BANDA; SY.epoch=1; SY.takeFast=true; DIAG.chef={tries:0,ok:0,fail:0,last:[]}; DIAG.cand={host:0,srflx:0,relay:0};
   claimChef(0,false); setTimeout(()=>{ if(SY.role==="m"&&S.model){ sessUI(); $("sessDlg").open||$("sessDlg").showModal(); } },1800);
@@ -3871,9 +4154,9 @@ async function startFollower(code,opt){
   opt=opt||{};
   code=(code||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(code.length<4){ toast("Code de séance incomplet"); return; }
-  const ac=audio(); try{ await ac.resume(); }catch(e){}
+  await resumeAC(1500);
   leaveSession(true);
-  SY.role="f"; SY.code=code; SY.samples=[]; SY.offset=null; SY.pending=null; SY.last=null; SY.lastRaw=null; SY.depth=0; SY.full=false;
+  SY.role="f"; SY.code=code; SY.samples=[]; SY.offset=null; SY.pending=null; SY.last=null; SY.lastRaw=null; SY.depth=0; SY.full=false; SY.fullTold=false; clearTimeout(SY.fullT); SY.verTold=false; SY.chefVer="";
   SY.epoch=0; SY.followSince=performance.now(); SY.takePending=false;
   $("sessSound").checked=false;   // par défaut, seul le chef sort du son (l'ancien chef aussi devient muet)
   if(opt.quiet) toast("Vous n'êtes plus chef : le son de ce téléphone est coupé (« Forcer le son » dans Séance)",4500);
@@ -3931,7 +4214,7 @@ function connectTo(target,avoid){
   // liaison lente : on prévient, mais on NE coupE PAS (sur 4G ou via un relais, il faut parfois 15 à 30 s)
   SY.slowT=setTimeout(()=>{ if(SY.conn===conn&&!conn.open){ $("sessFState").textContent="Liaison en cours… (réseau lent ou filtré"+(toChef?", essai par le relais internet en parallèle":"")+")"; banner("⏳ Liaison en cours…"); } },12000);
   SY.openT=setTimeout(()=>{ if(SY.conn===conn&&!conn.open){ diag("ice","err","pas de liaison directe en 45 s ("+(DIAG.ice||"pas de réponse")+")"); SY.preferMq=true;
-    try{ conn.close(); }catch(e){} SY.conn=null; if(toChef) tryMq(); else connectTo(chefId(),SY.avoid.concat([target])); } },45000);
+    try{ conn.close(); }catch(e){} SY.conn=null; if(toChef) tryMq(); else connectTo(chefId(),SY.avoid.concat([target])); } },toChef?45000:8000);   // relais muet (téléphone en veille) : on n'attend pas
   conn.on("open",()=>{ if(SY.conn!==conn){ try{ conn.close(); }catch(e){} return; }
     clearTimeout(SY.openT); clearTimeout(SY.slowT); clearTimeout(SY.mqT); mqDrop();
     if(!(DIAG.st.chef&&DIAG.st.chef.state==="ok")) diag("chef","ok",toChef?"chef trouvé":"relais trouvé"); if(!(DIAG.st.ice&&DIAG.st.ice.state==="ok")) diag("ice","ok","établie");
@@ -3966,8 +4249,9 @@ function parentLost(){
 }
 function scheduleRetry(){ clearTimeout(SY.retry); SY.retry=setTimeout(()=>{ if(SY.role==="f"&&!(SY.conn&&SY.conn.open)) connectTo(chefId()); },2500); }
 function followerConnected(){
-  banner(""); SY.last=null; SY.bandaLead=false;
-  send({t:"hello",part:partName(),sid:S.src&&S.src.sid,lead:Math.round(leadSec()*1000),dev:SY.id,avoid:SY.avoid});
+  banner(""); SY.last=null; SY.bandaLead=false; SY.lastRx=performance.now();
+  SY.offset=null;   // nouveau parent (autre chef après un passage de direction) : on attend la nouvelle mesure d'horloge avant de se caler
+  send({t:"hello",part:partName(),sid:S.src&&S.src.sid,lead:myLeadMs(),dev:SY.id,avoid:SY.avoid,ver:window.BANDA_VERSION||""});
   SY.samples=[]; burstPing();
   clearInterval(SY.pingT); SY.pingT=setInterval(()=>{ if(SY.role==="f") send({t:"ping",c:performance.now()}); },2000);
   sessUI();
@@ -3975,12 +4259,17 @@ function followerConnected(){
 function partName(){ return S.model&&S.model.parts[S.myPart]?S.model.parts[S.myPart].name:"?"; }
 function burstPing(){ for(let i=0;i<8;i++) setTimeout(()=>{ if(SY.role==="f") send({t:"ping",c:performance.now()}); },i*120); }
 function onFollowerMsg(d){
+  SY.lastRx=performance.now();
   if(d.t==="redirect"){ connectTo(d.to,d.avoid); return; }
-  if(d.t==="full"){ SY.full=true; $("sessFState").textContent="Séance complète ("+d.max+" musiciens au maximum)."; banner("Séance complète"); toast("Séance complète : "+d.max+" musiciens au maximum",5000); return; }
+  if(d.t==="full"){ SY.full=true; $("sessFState").textContent="Séance complète ("+d.max+" musiciens au maximum) – nouvel essai dans 10 s…"; banner("Séance complète – nouvel essai…");
+    if(!SY.fullTold){ SY.fullTold=true; toast("Séance complète : "+d.max+" musiciens au maximum. Nouvel essai automatique dès qu'une place se libère.",5000); }
+    const c=SY.conn; SY.conn=null; try{ c&&c.close(); }catch(e){}
+    clearTimeout(SY.fullT); SY.fullT=setTimeout(()=>{ SY.full=false; if(SY.role==="f"&&!(SY.conn&&SY.conn.open)) connectTo(chefId()); },10000); return; }
   if(d.t==="handoff"){ broadcast(d); if(d.dev===SY.id) becomeChef(); return; }
   if(d.t==="bye"){ broadcast(d); leaveSession(true); toast("Le chef a fermé la séance",5000); sessUI(); return; }
   if(d.t==="takeNo"){ broadcast(d); if(d.dev===SY.id&&SY.takePending){ SY.takePending=false; clearTimeout(SY.takeT); sessUI(); toast(d.timeout?"Le chef n'a pas répondu : demande annulée":"Le chef a refusé de vous confier la direction",3500); } return; }                  // c'est nous le nouveau chef ?
-  if(d.t==="welcome"){ SY.bandaAsk=false; { const box=$("chefGone"); if(box) box.hidden=true; } diag("acc","ok",(d.depth||1)>1?"via le téléphone d'un musicien (relais)":"directement chez le chef"); if(!(S.src&&DIAG.st.song&&DIAG.st.song.state==="ok")) diag("song",S.src?"ok":"wait",S.src?"déjà ouvert":"en attente du chef…"); SY.depth=d.depth||1; SY.everJoined=true; SY.joinFails=0; saveLastSession("f"); $("sessFState").textContent="Connecté à la séance "+SY.code; if(window.fxBurst) fxBurst({n:90}); sessUI(); return; }
+  if(d.t==="welcome"){ SY.bandaAsk=false; { const box=$("chefGone"); if(box) box.hidden=true; } diag("acc","ok",(d.depth||1)>1?"via le téléphone d'un musicien (relais)":"directement chez le chef"); if(!(S.src&&DIAG.st.song&&DIAG.st.song.state==="ok")) diag("song",S.src?"ok":"wait",S.src?"déjà ouvert":"en attente du chef…"); SY.depth=d.depth||1; SY.everJoined=true; SY.joinFails=0; saveLastSession("f");
+    SY.chefVer=d.ver||""; if(SY.chefVer&&window.BANDA_VERSION&&SY.chefVer!==window.BANDA_VERSION&&!SY.verTold){ SY.verTold=true; toast("Version différente du chef ("+SY.chefVer+" chez le chef, "+window.BANDA_VERSION+" ici) : fermez puis rouvrez l'application (connectée à internet) pour la mettre à jour",7000); } $("sessFState").textContent="Connecté à la séance "+SY.code; if(window.fxBurst) fxBurst({n:90}); sessUI(); return; }
   if(d.t==="pong"){
     const r=performance.now(), rtt=r-d.c; if(rtt<0||rtt>3000) return;
     SY.samples.push({rtt,off:d.m-(d.c+r)/2,at:r}); if(SY.samples.length>24) SY.samples.shift();
@@ -4004,7 +4293,7 @@ function onFollowerMsg(d){
     SY.epoch=d.ep||SY.epoch; SY.lastStateAt=performance.now(); { const box=$("chefGone"); if(box&&!box.hidden) box.hidden=true; }
     broadcast(d); SY.lastRaw=d;                           // hôte : relais immédiat, avant de l'appliquer ici
     if(SY.wantChef){ SY.wantChef=false; setTimeout(requestChef,300); }
-    if(SY.last&&d.v<SY.last.v&&!d.beacon) return;
+    if(SY.last&&(d.ep||0)===(SY.last.ep||0)&&d.v<SY.last.v&&!d.beacon) return;   // message en retard (le compteur repart à zéro avec un nouveau chef)
     if(!d.sid){ if(!S.model) showLoading("Le chef n'a pas encore choisi de morceau…"); return; }
     if(d.sid!==(S.src&&S.src.sid)||SY.offset===null||!S.model){ SY.pending=d; if(SY.rx&&performance.now()-SY.rx.at>8000) SY.rx=null;
       if(d.sid!==(S.src&&S.src.sid)&&!SY.wantSong&&!SY.rx){
@@ -4128,8 +4417,9 @@ function sessUI(){
   if(r==="m"){
     $("sessCode").textContent=SY.code;
     $("sessCap").textContent="Jusqu'à "+ARBRE.MAX_HOTES*(1+ARBRE.MAX_INVITES_PAR_HOTE)+" musiciens : au-delà de "+ARBRE.MAX_HOTES+", les téléphones se relaient automatiquement la séance, sans rien à faire.";
-    const n=treeTotal(); $("sessCount").textContent=n+(n>1?" musiciens connectés":" musicien connecté")+(treeDepthUsed()>1?" ("+accepted().length+" en direct, les autres relayés)":"");
-    const L=$("sessList"); L.innerHTML=""; for(const w of treeWho()){ const s=document.createElement("button"); s.type="button"; s.textContent=w.part+(w.mq?" ☁":""); s.title="Confier la direction à ce musicien"+(w.mq?" (relié par le relais internet)":""); s.onclick=()=>giveChef(w); L.appendChild(s); }
+    const n=treeTotal(); $("sessCount").textContent=((window.noelCount&&noelCount(n))||(n+(n>1?" musiciens connectés":" musicien connecté")))+(treeDepthUsed()>1?" ("+accepted().length+" en direct, les autres relayés)":"");
+    const L=$("sessList"); L.innerHTML=""; for(const w of treeWho()){ const s=document.createElement("button"); s.type="button"; const old=w.ver&&w.ver!=="?"&&window.BANDA_VERSION&&w.ver!==window.BANDA_VERSION;
+      s.textContent=w.part+(w.mq?" ☁":"")+(old?" ⚠ "+w.ver:"")+(w.ver==="?"?" ⚠ ancienne version":""); s.title="Confier la direction à ce musicien"+(w.mq?" (relié par le relais internet)":""); s.onclick=()=>giveChef(w); L.appendChild(s); }
     const q=$("sessQr");
     if(q.dataset.code!==SY.code){ q.dataset.code=SY.code; q.innerHTML="";
       if(/^https?:/.test(location.protocol) && window.qrcode){ try{ const url=location.origin+location.pathname+"?seance="+SY.code; const qr=qrcode(0,"M"); qr.addData(url); qr.make(); q.innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true}); }catch(e){} } }
@@ -4160,7 +4450,7 @@ function mixUI(){ const o=ownMix(); document.body.classList.toggle("ownmix",o);
   const l=$("lockMix"); if(l) l.textContent=o?"🔊 Son forcé : vos pistes et volumes ne concernent que ce téléphone.":"🔒 Le son et les pistes sont choisis par le chef."; }
 $("sessSound").onchange=()=>{ if(SY.role!=="f") return; const on=$("sessSound").checked;
   if(!on&&SY.chefMix&&SY.chefMix.length===S.parts.length){ SY.chefMix.forEach((m,i)=>{ const p=S.parts[i]; p.mute=!!m[0]; p.solo=!!m[1]; p.vol=m[2]/100; }); drawMixer(); applyGains(); }
-  setLocalSound(on); mixUI(); toast(on?"Son forcé sur ce téléphone : choisissez vos pistes dans Réglages › Volumes":"Son coupé sur ce téléphone",3000); };
+  setLocalSound(on); mixUI(); try{ send({t:"lead",lead:myLeadMs()}); }catch(e){} toast(on?"Son forcé sur ce téléphone : choisissez vos pistes dans Réglages › Volumes":"Son coupé sur ce téléphone",3000); };
 // musicien : les commandes du chef sont verrouillées
 ["click","pointerdown","input","change","submit"].forEach(ev=>document.addEventListener(ev,e=>{
   if(SY.role!=="f") return; const t=e.target.closest&&e.target.closest(".lk,.lkm"); if(!t) return;
@@ -4240,9 +4530,26 @@ function outputPlay(){
   if(pr&&pr.catch) pr.then(()=>{ OUT.unlocked=true; }).catch(()=>{   // lecteur refusé : on repasse en sortie directe
     if(OUT.mode==="media"){ try{ master.disconnect(OUT.dest); }catch(e){} master.connect(AC.destination); OUT.mode="direct"; OUT.el=null; } });
 }
-// premier geste : on « déverrouille » le son
-["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>{ if(AC&&OUT.el&&!OUT.unlocked) outputPlay(); },{capture:true}));
-document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&OUT.el&&S.playing) outputPlay(); });
+// premier geste : on « déverrouille » le son ; le moteur audio suspendu (iPhone : écran verrouillé, appel, autre appli) repart au premier toucher
+["pointerdown","keydown","touchend"].forEach(t=>document.addEventListener(t,()=>{ if(AC&&OUT.el&&!OUT.unlocked) outputPlay(); if(AC&&AC.state!=="running"&&AC.state!=="closed"){ AC.resume().catch(()=>{}); if(OUT.el) outputPlay(); } },{capture:true}));
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) return; if(OUT.el&&S.playing) outputPlay(); if(AC&&AC.state!=="running") AC.resume().catch(()=>{}); });
+/* son et barre de lecture figés tant que le moteur audio est suspendu : on le signale, un toucher le relance */
+function audioWatch(){
+  if(AC) audioStateHook();
+  const need=AC&&AC.state!=="running"&&AC.state!=="closed"&&(S.playing||SY.role==="f"&&SY.everJoined);
+  let b=document.getElementById("wakeAudio");
+  if(!need){ if(b) b.hidden=true; return; }
+  if(!b){ b=document.createElement("button"); b.id="wakeAudio"; b.type="button"; b.innerHTML="🔈 <b>Touchez ici</b> pour relancer le son et la barre de lecture";
+    b.onclick=async()=>{ try{ await AC.resume(); }catch(e){} if(OUT.el) outputPlay(); audioWatch(); if(SY.role==="f"){ SY.samples=[]; burstPing(); send({t:"need"}); } };
+    document.body.appendChild(b); }
+  b.hidden=false;
+}
+setInterval(audioWatch,1000);
+/* en séance, le musicien recale sa position dès que le son repart */
+function audioStateHook(){ if(!AC||AC.__hooked) return; AC.__hooked=true;
+  AC.addEventListener("statechange",()=>{ audioWatch(); if(AC.state==="running"&&SY.role==="f"){ SY.samples=[]; burstPing(); send({t:"need"}); } }); }
+/* retard à attendre pour un musicien : seulement s'il sort du son (par défaut, seul le chef joue) */
+function myLeadMs(){ return SY.role==="f"&&!$("sessSound").checked?0:Math.round(leadSec()*1000); }
 
 /* ---------- retard de la sortie ---------- */
 function autoLead(){ if(!AC) return 0; return Math.min(3,(AC.outputLatency||0)+(AC.baseLatency||0)); }
@@ -4253,7 +4560,7 @@ function setLead(ms){
   if(ms===null){ try{ localStorage.removeItem("banda.lead"); }catch(e){} }
   else { store("banda.lead",String(Math.round(ms))); if(OUT.key){ const map=leadMap(); map[OUT.key]=Math.round(ms); store("banda.leadMap",JSON.stringify(map)); } }
   latInfo();
-  if(SY.role==="f") try{ send({t:"lead",lead:Math.round(leadSec()*1000)}); }catch(e){}
+  if(SY.role==="f") try{ send({t:"lead",lead:myLeadMs()}); }catch(e){}
 }
 function leadMap(){ try{ return JSON.parse(store("banda.leadMap")||"{}")||{}; }catch(e){ return {}; } }
 function latInfo(){
@@ -4276,7 +4583,7 @@ async function onDeviceChange(){
   const map=leadMap();
   if(k&&map[k]!==undefined){ store("banda.lead",String(map[k])); latInfo(); toast("Sortie audio : "+k+" · retard "+map[k]+" ms",3000); }
   else if(measuredLead()!==null){ try{ localStorage.removeItem("banda.lead"); }catch(e){} latInfo(); toast("Nouvelle sortie audio"+(k?" : "+k:"")+" – mesurez le retard du son dans les Paramètres",4500); }
-  if(SY.role==="f") try{ send({t:"lead",lead:Math.round(leadSec()*1000)}); }catch(e){}
+  if(SY.role==="f") try{ send({t:"lead",lead:myLeadMs()}); }catch(e){}
 }
 if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener("devicechange",onDeviceChange);
 outKey().then(k=>{ OUT.key=k; const map=leadMap(); if(k&&map[k]!==undefined) store("banda.lead",String(map[k])); latInfo(); });
@@ -4339,7 +4646,7 @@ function micError(e){
   if(e&&e.name==="NotReadableError") return "Le micro est déjà utilisé par une autre application (appel, dictaphone…).";
   return "Micro indisponible ("+((e&&e.name)||"erreur")+").";
 }
-function resumeAC(){ const ac=audio(); return Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,500))]); }
+function resumeAC(ms){ const ac=audio(); audioStateHook(); return Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,ms||500))]); }
 async function recorder(ac,src){
   const chunks=[];
   if(ac.audioWorklet&&window.AudioWorkletNode){
@@ -4892,16 +5199,275 @@ function fxThemeChanged(t){
     g.innerHTML=`<svg preserveAspectRatio="none" viewBox="0 0 100 30"><path d="M0 8 Q50 40 100 8" fill="none" stroke="#3a2a1e" stroke-width=".6"/></svg>`+h;
     document.body.appendChild(g);
   }
-  if(t==="fiesta"){
-    const g=document.createElement("div"); g.className="deco papel"; let h="";
-    const n=Math.max(8,Math.round(VW()/60)), cols=["#ff3d7f","#ffb800","#00b3a6","#7b4dff","#ff7a1a","#2fb34a"];
-    for(let i=0;i<n;i++) h+=`<i style="left:${i/n*100}%;width:${100/n}%;--c:${cols[i%cols.length]};--d:${(i%4)*.25}s"></i>`;
+  if(t==="noel"){
+    // flocons sur l'accueil : cachés sur la partition et pendant la lecture (CSS), arrêtés si « animations réduites »
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const g=document.createElement("div"); g.className="deco snow"; let h="";
+    const n=Math.min(48,Math.max(18,Math.round(VW()/10)));
+    for(let i=0;i<n;i++){ const s=10+((i*37)%15), c="❄❅❆•"[i%4];
+      h+=`<i style="left:${(i*53)%100}%;font-size:${c==="•"?s*.8:s}px;--t:${8+(i*13)%9}s;--d:-${(i*29)%14}s;--x:${((i*17)%60)-30}px">${c}</i>`; }
     g.innerHTML=h; document.body.appendChild(g);
   }
 }
-addEventListener("resize",()=>{ const t=document.body.dataset.theme; if(t==="guinguette"||t==="fiesta"){ clearTimeout(fxThemeChanged.t); fxThemeChanged.t=setTimeout(()=>fxThemeChanged(t),300); } });
+addEventListener("resize",()=>{ const t=document.body.dataset.theme; if(t==="guinguette"||t==="noel"){ clearTimeout(fxThemeChanged.t); fxThemeChanged.t=setTimeout(()=>fxThemeChanged(t),300); } });
 fxThemeChanged(document.body.dataset.theme);
 decorateCards();
+/* =====================================================================
+   NOËL — effets rigolos du thème « pull moche »
+   - cadeau d'accueil (une fois par jour) ;
+   - les morceaux « cadeaux » (NOEL_CADEAUX) emballés, à déballer au premier toucher ;
+   - le Père Noël en traîneau qui passe de temps en temps (le toucher fait tomber un morceau surprise) ;
+   - pluie de cadeaux à la fin d'un morceau.
+   Jamais pendant la lecture ni sur la partition ; rien en mode allégé ou « animations réduites » ;
+   interrupteur « Effets de Noël » dans Paramètres. Grelots muets en séance.
+   ===================================================================== */
+const NOEL_CADEAUX=/danza|tequila/i;   // titres des morceaux offerts cette année
+const NFX={sleighT:0,busy:false};
+function noelFxOn(){ return document.body.dataset.theme==="noel"&&store("banda.noelFx")!=="0"&&typeof fxAllowed==="function"&&fxAllowed(); }
+function noelLibVisible(){ return !document.body.classList.contains("inplayer")&&!document.hidden&&!document.querySelector("dialog[open]"); }
+
+/* ---------- dessins ---------- */
+function noelGift(c1,c2,rib,cls){
+  const dk="#0003";
+  return `<svg class="ngift ${cls||""}" viewBox="0 0 120 124" aria-hidden="true">
+  <g class="nbody"><rect x="16" y="58" width="88" height="62" rx="7" fill="${c1}"/>
+    <g fill="${c2}" opacity=".55"><circle cx="30" cy="74" r="4"/><circle cx="46" cy="96" r="4"/><circle cx="30" cy="110" r="3.5"/><circle cx="80" cy="72" r="4"/><circle cx="92" cy="98" r="4"/><circle cx="78" cy="112" r="3.5"/></g>
+    <rect x="54" y="58" width="12" height="62" fill="${rib}"/>${cls==="wrap"?`<rect x="16" y="83" width="88" height="11" fill="${rib}"/>`:""}<rect x="16" y="58" width="88" height="7" fill="${dk}"/></g>
+  <g class="nlid"><rect x="9" y="40" width="102" height="22" rx="6" fill="${c1}"/><rect x="54" y="40" width="12" height="22" fill="${rib}"/></g>
+  <g class="nbow"><path d="M60 41 C45 16 22 22 30 35 C35 43 51 43 60 41Z" fill="${rib}"/><path d="M60 41 C75 16 98 22 90 35 C85 43 69 43 60 41Z" fill="${rib}"/>
+    <path d="M57 43 L48 58 L54 56 L57 61 L60 44Z M63 43 L72 58 L66 56 L63 61 L60 44Z" fill="${rib}"/><circle cx="60" cy="41" r="7" fill="${rib}" stroke="${dk}" stroke-width="3"/></g></svg>`;
+}
+const NOEL_PAPERS=[["#c8102e","#fff","#f2c14e"],["#1f7a3a","#fff","#e0233c"],["#f2a516","#c8102e","#1f7a3a"],["#2b6bff","#fff","#f2c14e"],["#ffffff","#c8102e","#1f7a3a"],["#7b2cbf","#f2c14e","#f2c14e"]];
+function noelSleighSVG(){
+  const deer=(x,nose)=>`<g transform="translate(${x} 0)" class="ndeer">
+    <path d="M14 58 C14 46 30 44 46 46 C58 47 64 52 64 60 C64 68 52 70 40 70 C26 70 14 68 14 58Z" fill="#9a6232"/>
+    <path d="M18 52 C10 44 6 34 8 28" stroke="#9a6232" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <ellipse cx="7" cy="25" rx="9" ry="6.5" fill="#9a6232"/><circle cx="4" cy="22" r="1.6" fill="#1b1b1b"/>
+    <circle cx="-2" cy="26" r="${nose?4.2:2.6}" fill="${nose?"#ff1f3d":"#3a2412"}"${nose?' class="nnose"':""}/>
+    <path d="M10 18 L14 6 M14 6 L10 0 M14 6 L20 2 M16 18 L22 9 M22 9 L28 7" stroke="#6b4226" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <path class="nleg1" d="M24 68 L18 84 M34 69 L30 86" stroke="#7c4a22" stroke-width="4" stroke-linecap="round"/>
+    <path class="nleg2" d="M48 69 L56 84 M58 66 L64 82" stroke="#7c4a22" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 56 C64 52 70 52 72 50" stroke="#9a6232" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M22 50 C30 56 50 56 62 52" stroke="#c8102e" stroke-width="3" fill="none"/><circle cx="40" cy="55" r="2.6" fill="#f2c14e"/></g>`;
+  return `<svg viewBox="-6 -4 330 110" aria-hidden="true">
+  <path d="M60 58 C110 62 150 60 196 58 M136 56 C160 58 180 60 200 62" stroke="#f2c14e" stroke-width="2" fill="none"/>
+  ${deer(0,true)}${deer(82,false)}
+  <path d="M188 98 L292 98 C306 98 310 90 306 82" stroke="#f2c14e" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M206 84 L202 98 M268 84 L272 98" stroke="#f2c14e" stroke-width="4"/>
+  <path d="M244 26 C232 14 252 6 262 16 C272 6 290 14 280 30 Z" fill="#8a5a2b"/>
+  <g transform="translate(258 4) rotate(12)"><rect x="-8" y="0" width="16" height="14" rx="2" fill="#2b6bff"/><rect x="-1.5" y="0" width="3" height="14" fill="#f2c14e"/></g>
+  <g transform="translate(272 10) rotate(-14)"><rect x="-7" y="0" width="14" height="12" rx="2" fill="#1f7a3a"/><rect x="-1.5" y="0" width="3" height="12" fill="#e0233c"/></g>
+  <g class="nsanta"><circle cx="234" cy="40" r="15" fill="#c8102e"/>
+    <path class="narm" d="M222 38 C214 30 210 22 214 14" stroke="#c8102e" stroke-width="7" stroke-linecap="round" fill="none"/><circle class="narm" cx="214" cy="13" r="4.5" fill="#fff"/>
+    <circle cx="236" cy="20" r="9" fill="#f6c9a8"/><path d="M226 22 C226 36 246 36 246 22 C242 28 230 28 226 22Z" fill="#fff"/><circle cx="232" cy="18" r="1.4" fill="#1b1b1b"/>
+    <path d="M226 15 C228 4 242 2 250 8 L256 14 L246 14 Z" fill="#c8102e"/><rect x="225" y="12" width="22" height="5" rx="2.5" fill="#fff"/><circle cx="257" cy="15" r="3.6" fill="#fff"/></g>
+  <path d="M198 54 C198 82 214 88 232 88 L292 88 C306 88 308 78 306 66 L300 40 C298 32 290 32 284 36 L262 50 L210 50 C200 50 198 52 198 54Z" fill="#c8102e"/>
+  <path d="M206 56 L262 56 L288 40" stroke="#f2c14e" stroke-width="3" fill="none"/><path d="M214 72 C230 66 250 76 270 70" stroke="#ffffff88" stroke-width="2.5" fill="none" stroke-dasharray="4 4"/></svg>`;
+}
+
+/* ---------- grelots (joués par l'appli, jamais en séance ni pendant la lecture) ---------- */
+function noelJingle(n){
+  try{ if(!AC||AC.state!=="running"||SY.role||S.playing) return; }catch(e){ return; }
+  const now=AC.currentTime+0.02, out=BUS||master; n=n||14;
+  for(let i=0;i<n;i++){ const t=now+i*0.05+Math.random()*0.025, f=2300+Math.random()*1700;
+    [1,1.49,2.11].forEach((m,k)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.value=f*m;
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.05/(k+1),t+0.004); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16+k*0.02);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t+0.25); });
+    if(typeof noise==="function") noise(out,t,0.05,0.035,6000,12000); }
+}
+
+/* ---------- 1. cadeau d'accueil (une fois par jour) ---------- */
+function noelIntro(force){
+  if(!noelFxOn()||!noelLibVisible()) return;
+  const day=new Date().toISOString().slice(0,10); if(!force&&store("banda.noelIntro")===day) return; store("banda.noelIntro",day);
+  const ov=document.createElement("div"); ov.id="noelIntro";
+  ov.innerHTML=`<div class="ni-box">${noelGift("#c8102e","#ffffff","#f2c14e","big")}</div><div class="ni-title">${noelGreeting(true)}</div><div class="ni-hint">Touchez le cadeau</div>`;
+  document.body.appendChild(ov);
+  let done=false; const open=()=>{ if(done) return; done=true; clearTimeout(auto);
+    try{ if(AC&&AC.state!=="running") AC.resume(); }catch(e){}
+    ov.classList.add("open"); setTimeout(()=>noelJingle(18),60);
+    const r=ov.querySelector(".ni-box").getBoundingClientRect();
+    setTimeout(()=>{ if(window.fxBurst) fxBurst({x:r.left+r.width/2,y:r.top+r.height*.45,n:180,spread:1.6,colors:["#c8102e","#1f7a3a","#f2c14e","#ffffff","#ff6b7d"]}); },260);
+    if(noelNewYearDay()) setTimeout(noelBubbles,400);
+    noelAskMotion();
+    setTimeout(()=>ov.classList.add("out"),900); setTimeout(()=>ov.remove(),1500); };
+  ov.addEventListener("pointerdown",open); const auto=setTimeout(open,4200);
+}
+
+/* ---------- 2. morceaux cadeaux ---------- */
+function noelOpened(){ try{ return JSON.parse(store("banda.giftsOpened")||"[]"); }catch(e){ return []; } }
+function noelMarkGifts(){
+  const op=noelOpened();
+  document.querySelectorAll("#songs .song").forEach(b=>{
+    const t=(b.querySelector("b")||{}).textContent||""; if(!NOEL_CADEAUX.test(t)){ b.classList.remove("gift"); return; }
+    b.classList.add("gift"); b.classList.toggle("opened",op.includes(t));
+    const n=b.querySelector(".num"); if(n&&!n.querySelector(".giftwrap")){ const k=/tequila/i.test(t)?["#1f7a3a","#ffffff","#e0233c"]:["#c8102e","#ffffff","#f2c14e"];
+      const w=document.createElement("span"); w.className="giftwrap"; w.innerHTML=noelGift(k[0],k[1],k[2],"wrap"); n.appendChild(w); }
+    const tt=b.querySelector(".t"); if(tt&&!tt.querySelector(".gifttag")){ const s=document.createElement("span"); s.className="gifttag"; s.textContent="🎁 Cadeau de Noël de la Banda"; tt.appendChild(s); }
+  });
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("#songs .song.gift:not(.opened)"); if(!b||!noelFxOn()||NFX.busy) return;
+  e.stopPropagation(); e.preventDefault(); NFX.busy=true;
+  const t=b.querySelector("b").textContent; b.classList.add("unwrap"); noelJingle(12);
+  const r=b.querySelector(".num").getBoundingClientRect();
+  setTimeout(()=>{ if(window.fxBurst) fxBurst({x:r.left+r.width/2,y:r.top+r.height/2,n:110,spread:1.3,colors:["#c8102e","#1f7a3a","#f2c14e","#fff"]}); },200);
+  setTimeout(()=>{ const op=noelOpened(); if(!op.includes(t)){ op.push(t); store("banda.giftsOpened",JSON.stringify(op)); }
+    b.classList.remove("unwrap"); b.classList.add("opened"); NFX.busy=false; if(b.onclick) b.onclick.call(b,e); },950);
+},true);
+
+/* ---------- 3. le Père Noël en traîneau ---------- */
+function noelSleigh(){
+  if(!noelFxOn()||!noelLibVisible()||document.getElementById("sleigh")) return;
+  const s=document.createElement("div"); s.id="sleigh"; s.innerHTML=noelSleighSVG(); document.body.appendChild(s);
+  const W=VW(), w=Math.min(340,W*.78), y=Math.round(VH()*(.12+Math.random()*.12));
+  s.style.width=w+"px"; s.style.top=y+"px";
+  const dur=7600, an=s.animate([{transform:`translate(${W+20}px,0) rotate(-3deg)`},{transform:`translate(${W*.62}px,-14px) rotate(2deg)`,offset:.3},
+    {transform:`translate(${W*.3}px,10px) rotate(-2deg)`,offset:.6},{transform:`translate(${-w-30}px,-8px) rotate(3deg)`}],{duration:dur,easing:"linear"});
+  const trail=setInterval(()=>{ if(!document.body.contains(s)||!window.fxPush||!fxAllowed()) return; const r=s.getBoundingClientRect(); fxCanvas();
+    for(let k=0;k<2;k++) FX.p.push({k:"star",x:r.right-8,y:r.top+r.height*.78+(Math.random()-.5)*10,vx:30+Math.random()*40,vy:20+Math.random()*30,g:30,drag:.97,rot:0,vr:2,s:1.8+Math.random()*1.4,c:["#f2c14e","#fff","#ffe9a8"][k%3],t:0,life:1.2,fade:true});
+    fxRun(); },70);
+  let hit=false;
+  s.addEventListener("pointerdown",ev=>{ if(hit) return; hit=true; ev.stopPropagation(); noelHoHo(s); },{passive:true});
+  an.onfinish=()=>{ clearInterval(trail); s.remove(); };
+}
+function noelHoHo(s){
+  noelJingle(20);
+  const r=s.getBoundingClientRect(), bub=document.createElement("div"); bub.className="hoho"; bub.textContent="Ho ho ho !";
+  bub.style.left=Math.max(10,Math.min(VW()-150,r.left+r.width*.6))+"px"; bub.style.top=Math.max(8,r.top-34)+"px"; document.body.appendChild(bub);
+  setTimeout(()=>bub.remove(),1800);
+  // un cadeau tombe sur un morceau visible, au hasard
+  const cards=[...document.querySelectorAll("#songs .song:not(.off)")].filter(c=>{ const b=c.getBoundingClientRect(); return b.top>r.bottom+20&&b.bottom<VH()-10; });
+  if(!cards.length) return; const card=cards[Math.floor(Math.random()*cards.length)], cb=card.querySelector(".num").getBoundingClientRect();
+  const P=NOEL_PAPERS[Math.floor(Math.random()*NOEL_PAPERS.length)], g=document.createElement("div"); g.className="dropgift"; g.innerHTML=noelGift(P[0],P[1],P[2]);
+  const x0=r.left+r.width*.82, y0=r.top+r.height*.4; g.style.left=x0+"px"; g.style.top=y0+"px"; document.body.appendChild(g);
+  const dx=cb.left+cb.width/2-x0-22, dy=cb.top+cb.height/2-y0-22;
+  g.animate([{transform:"translate(0,0) rotate(0) scale(.6)"},{transform:`translate(${dx*.5}px,${dy*.15}px) rotate(200deg) scale(.9)`,offset:.35},{transform:`translate(${dx}px,${dy}px) rotate(380deg) scale(1)`}],
+    {duration:1100,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=()=>{
+      g.remove(); if(window.fxBurst) fxBurst({x:cb.left+cb.width/2,y:cb.top+cb.height/2,n:90,spread:1.2,colors:[P[0],P[1],P[2],"#fff"]});
+      card.classList.add("surprise"); setTimeout(()=>card.classList.remove("surprise"),4200);
+      toast("🎅 Ho ho ho ! Morceau surprise : « "+card.querySelector("b").textContent+" »",4000); };
+}
+function noelSleighLoop(){ clearTimeout(NFX.sleighT); NFX.sleighT=setTimeout(()=>{ noelSleigh(); noelSleighLoop(); },45000+Math.random()*30000); }
+
+/* ---------- 4. fin de morceau : pluie de cadeaux ---------- */
+function noelSongEnd(){
+  setTimeout(()=>{ if(!noelFxOn()) return;
+    noelJingle(22);
+    const n=Math.min(22,Math.max(12,Math.round(VW()/30))), floor=VH()-110;
+    for(let i=0;i<n;i++) setTimeout(()=>{ if(!noelFxOn()) return;
+      const P=NOEL_PAPERS[i%NOEL_PAPERS.length], g=document.createElement("div"); g.className="raingift"; g.innerHTML=noelGift(P[0],P[1],P[2]);
+      const sz=42+Math.random()*30, x=Math.random()*(VW()-sz), rot=(Math.random()-.5)*60, h=floor-sz-Math.random()*40;
+      g.style.cssText=`left:${x}px;width:${sz}px`; document.body.appendChild(g);
+      g.animate([{transform:`translateY(-80px) rotate(${rot*2}deg)`},{transform:`translateY(${h}px) rotate(${rot}deg)`,offset:.55,easing:"ease-out"},
+        {transform:`translateY(${h-46}px) rotate(${rot*.6}deg)`,offset:.72,easing:"ease-in"},{transform:`translateY(${h}px) rotate(${rot*.5}deg)`,offset:.86},
+        {transform:`translateY(${h-12}px) rotate(${rot*.5}deg)`,offset:.93},{transform:`translateY(${h}px) rotate(${rot*.5}deg)`}],{duration:1500,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"});
+      setTimeout(()=>{ g.style.transition="opacity .5s"; g.style.opacity="0"; setTimeout(()=>g.remove(),600); },3300+Math.random()*600);
+    },i*90);
+    if(window.fxBurst) setTimeout(()=>fxBurst({n:120,y:VH()*.3,colors:["#c8102e","#1f7a3a","#f2c14e","#fff"]}),300);
+    const b=document.createElement("div"); b.id="bravo"; b.className="noel"; b.innerHTML="<b>"+noelGreeting(true)+"</b><span>🎅 Ho ho ho · fin du morceau</span>"; document.body.appendChild(b);
+    setTimeout(()=>{ b.classList.add("out"); setTimeout(()=>b.remove(),600); },3600);
+  },250);
+}
+{ const prev=window.fxSongEnd; window.fxSongEnd=function(){ if(document.body.dataset.theme==="noel"&&store("banda.noelFx")!=="0") noelSongEnd(); else if(prev) prev(); }; }
+
+
+/* ---------- message de saison : Joyeux Noël jusqu'au 25, puis Bonne année ; bulles de champagne le 1er janvier ---------- */
+function noelGreeting(br){ const d=new Date(), m=d.getMonth(), j=d.getDate(), y=m===11?d.getFullYear()+1:d.getFullYear(), sep=br?"<br>":" ";
+  if(m===11&&j<=25) return "Joyeux Noël"+sep+"la Banda !";
+  return "Bonne année "+y+sep+"la Banda !"; }
+function noelNewYearDay(){ const d=new Date(); return d.getMonth()===0&&d.getDate()===1; }
+function noelBubbles(){
+  if(!noelFxOn()||!window.fxCanvas) return; fxCanvas();
+  for(let i=0;i<90;i++) FX.p.push({k:"dot",x:Math.random()*VW(),y:VH()+10+Math.random()*120,vx:(Math.random()-.5)*20,vy:-(120+Math.random()*220),g:-30,drag:.995,rot:0,vr:0,s:2+Math.random()*4,c:["#f7d774","#fff3c4","#ffe08a"][i%3],t:0,life:3+Math.random()*1.5,fade:true});
+  fxRun();
+}
+function noelBadge(){
+  const h=document.querySelector("#library .hero"); if(!h) return; let b=h.querySelector(".nbadge");
+  const show=document.body.dataset.theme==="noel"&&store("banda.noelFx")!=="0"&&!(new Date().getMonth()===11&&new Date().getDate()<=25);
+  if(!show){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement("div"); b.className="nbadge"; h.appendChild(b); } b.textContent="🥂 "+noelGreeting(false).replace(" la Banda","");
+}
+
+/* ---------- 5. la boîte à surprise : on la secoue, elle tire au sort le prochain morceau ---------- */
+function noelSurpriseBox(){
+  const halo=document.querySelector("#library .halo"); if(!halo) return; let bx=halo.querySelector(".nsurprise");
+  if(document.body.dataset.theme!=="noel"||store("banda.noelFx")==="0"){ if(bx) bx.remove(); return; }
+  if(bx) return;
+  bx=document.createElement("button"); bx.type="button"; bx.className="nsurprise"; bx.title="Morceau surprise : secouez-moi !"; bx.setAttribute("aria-label","Tirer au sort un morceau");
+  bx.innerHTML=noelGift("#1f7a3a","#ffffff","#e0233c")+'<span class="ns-q">?</span>'; halo.appendChild(bx);
+  let n=0, busy=false;
+  bx.addEventListener("click",ev=>{ ev.stopPropagation(); if(busy) return; noelAskMotion(); n++;
+    bx.classList.remove("shake"); void bx.offsetWidth; bx.classList.add("shake"); noelJingle(6);
+    if(n<3){ toast(n===1?"🎁 Secouez encore…":"🎁 Encore une fois !",1200); return; }
+    busy=true; n=0; bx.classList.add("pop"); noelJingle(18);
+    const r=bx.getBoundingClientRect(); if(window.fxBurst) fxBurst({x:r.left+r.width/2,y:r.top+r.height/2,n:120,spread:1.4,colors:["#1f7a3a","#e0233c","#f2c14e","#fff"]});
+    const cards=[...document.querySelectorAll("#songs .song:not(.off)")]; const card=cards[Math.floor(Math.random()*cards.length)];
+    setTimeout(()=>{ bx.classList.remove("pop","shake"); busy=false;
+      if(!card) return; card.scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(()=>{ card.classList.add("surprise"); setTimeout(()=>card.classList.remove("surprise"),4200);
+        toast("🎲 Le hasard a choisi : « "+card.querySelector("b").textContent+" » – touchez-le pour l'ouvrir",4500); },450); },900);
+  });
+}
+
+/* ---------- 6. la boule à neige : secouer le téléphone fait tourbillonner la neige, qui s'entasse en bas ---------- */
+function noelAskMotion(){
+  try{ if(NFX.motionAsked||typeof DeviceMotionEvent==="undefined"||typeof DeviceMotionEvent.requestPermission!=="function") return;
+    NFX.motionAsked=true; DeviceMotionEvent.requestPermission().then(st=>{ if(st==="granted") noelListenMotion(); }).catch(()=>{}); }catch(e){}
+}
+function noelListenMotion(){ if(NFX.motionOn) return; NFX.motionOn=true; let last=0, hits=0, t0=0;
+  addEventListener("devicemotion",e=>{ const a=e.accelerationIncludingGravity||e.acceleration; if(!a) return;
+    const g=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0), now=performance.now();
+    if(Math.abs(g-last)>22){ if(now-t0>900){ hits=0; t0=now; } if(++hits>=3){ hits=0; t0=now+1500; noelSnowGlobe(); } }
+    last=g; },{passive:true}); }
+if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission!=="function") noelListenMotion();   // Android : pas d'autorisation à demander
+function noelSnowGlobe(){
+  if(!noelFxOn()||!noelLibVisible()||NFX.globe) return; NFX.globe=true; setTimeout(()=>NFX.globe=false,2600);
+  const sn=document.querySelector("body > .deco.snow"); if(sn){ sn.classList.remove("swirl"); void sn.offsetWidth; sn.classList.add("swirl"); setTimeout(()=>sn.classList.remove("swirl"),2600); }
+  if(window.fxCanvas){ fxCanvas(); for(let i=0;i<110;i++){ const a=Math.random()*Math.PI*2, v=120+Math.random()*320;
+    FX.p.push({k:"dot",x:VW()*(.2+Math.random()*.6),y:VH()*(.3+Math.random()*.4),vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:90,drag:.965,rot:0,vr:0,s:1.6+Math.random()*2.6,c:"#ffffff",t:0,life:2.4+Math.random(),fade:true}); } fxRun(); }
+  try{ navigator.vibrate&&navigator.vibrate(40); }catch(e){}
+  let pile=document.getElementById("snowpile"); if(!pile){ pile=document.createElement("div"); pile.id="snowpile"; document.body.appendChild(pile); }
+  NFX.pile=Math.min(46,(NFX.pile||6)+8); setTimeout(()=>{ pile.style.height=NFX.pile+"px"; },1400);
+}
+
+/* ---------- 7. le bonnet farceur ---------- */
+document.addEventListener("click",e=>{
+  if(!e.target.closest||!e.target.closest("#library .halo img")||document.body.dataset.theme!=="noel"||!noelFxOn()) return;
+  const h=e.target.closest(".halo"); h.classList.remove("hatdrop"); void h.offsetWidth; h.classList.add("hatdrop"); setTimeout(()=>{ h.classList.remove("hatdrop"); },1900);
+  setTimeout(()=>noelJingle(10),420);
+});
+
+/* ---------- 2. le lutin tricoteur (chargement des partitions) ---------- */
+{ const prev=window.showLoading; window.showLoading=function(t){
+    if(document.body.dataset.theme==="noel"&&store("banda.noelFx")!=="0"){
+      const m=/^Chargement de (.+)…$/.exec(t||""); if(m) t="Les lutins préparent « "+m[1]+" »…"; else if(t==="Lecture de la partition…") t="Les lutins tricotent ta partition…"; }
+    prev(t); }; }
+
+/* ---------- 10. séance version traîneau ---------- */
+function noelArrive(part){
+  if(!noelFxOn()||SY.role!=="m") return; const pill=$("sessBtn"); if(!pill) return; const r=pill.getBoundingClientRect();
+  const g=document.createElement("div"); g.className="narrive"; g.innerHTML=noelGift("#c8102e","#fff","#f2c14e")+"<span>"+(part&&part!=="?"?"🦌 "+String(part).replace(/[&<>]/g,""):"🦌 Un renne de plus !")+"</span>";
+  g.style.left=Math.max(8,Math.min(VW()-150,r.left+r.width/2-60))+"px"; g.style.top=(r.bottom+6)+"px"; document.body.appendChild(g);
+  noelJingle(8); setTimeout(()=>g.remove(),2600);
+}
+function noelCount(n){ return document.body.dataset.theme==="noel"&&store("banda.noelFx")!=="0"?(n+(n>1?" rennes dans le traîneau":" renne dans le traîneau")):null; }
+
+/* la lecture démarre : on range tout de suite les décors de Noël encore à l'écran */
+{ const prevClear=window.fxClear; window.fxClear=function(){ if(prevClear) prevClear(); document.querySelectorAll(".raingift,.dropgift,.hoho,#sleigh,.narrive,#noelIntro").forEach(x=>x.remove()); }; }
+/* branchements des nouveaux effets */
+function noelHomeDecor(){ noelSurpriseBox(); noelBadge(); }
+{ const prevT=window.fxThemeChanged; window.fxThemeChanged=function(t){ if(prevT) prevT(t); noelHomeDecor(); const p=$("snowpile"); if(p&&t!=="noel") p.remove(); }; }
+noelHomeDecor();
+
+/* ---------- branchements ---------- */
+new MutationObserver(()=>noelMarkGifts()).observe($("songs"),{childList:true});
+noelMarkGifts();
+$("songSearch").addEventListener("input",()=>{ const q=($("songSearch").value||"").toLowerCase().replace(/[^a-z]/g,""); if(q==="hohoho"){ noelSleigh(); } });
+{ const prevEnter=window.fxEnterLibrary; window.fxEnterLibrary=function(){ if(prevEnter) prevEnter(); if(noelFxOn()){ clearTimeout(NFX.first); NFX.first=setTimeout(noelSleigh,5000); } }; }
+setTimeout(()=>{ noelIntro(); NFX.first=setTimeout(noelSleigh,6000); noelSleighLoop(); },700);
+{ const row=$("noelFxRow"); if(row&&typeof noelOn==="function"&&!noelOn()) row.style.display="none"; }
+{ const c=$("noelFx"); if(c){ c.checked=store("banda.noelFx")!=="0"; c.onchange=()=>{ store("banda.noelFx",c.checked?"1":"0"); if(!c.checked){ const s=$("sleigh"); if(s) s.remove(); const p=$("snowpile"); if(p) p.remove(); } noelHomeDecor(); }; } }
 /* =====================================================================
    TEXTES DE L'AIDE — modifiables librement (garder guillemets et virgules)
    - latence      : la fenêtre montrée une seule fois, à la toute première ouverture.
